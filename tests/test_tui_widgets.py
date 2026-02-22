@@ -58,3 +58,52 @@ def test_launch_button_instantiates():
 def test_launch_button_label_has_play_symbol():
     btn = LaunchButton()
     assert "▶▶" in btn.label_text
+
+
+# ── VU-metre ──────────────────────────────────────────────
+
+from sptdl.tui.widgets.vu_meter import VuMeter
+
+
+def test_vu_meter_instantiates():
+    vu = VuMeter(label="INGEST", total=100)
+    assert vu.label == "INGEST"
+    assert vu.total == 100
+
+
+def test_vu_meter_progress_renders():
+    vu = VuMeter(label="DOWNLOAD", total=50)
+    vu.current = 25
+    bar_text = vu.render_bar(width=40)
+    assert "█" in bar_text
+    assert "░" in bar_text
+
+
+def test_vu_meter_done_state():
+    vu = VuMeter(label="EXPORT", total=10)
+    vu.current = 10
+    assert vu.is_done
+
+
+# ── NowPlaying ────────────────────────────────────────────
+
+from sptdl.tui.widgets.now_playing import NowPlaying
+
+
+def test_now_playing_instantiates():
+    np = NowPlaying()
+    assert np is not None
+
+
+def test_now_playing_add_entry():
+    np = NowPlaying()
+    np.add_entry("Donna Summer - Hot Stuff", "downloading")
+    assert len(np.entries) == 1
+    assert np.entries[0][1] == "downloading"
+
+
+def test_now_playing_max_visible():
+    np = NowPlaying(max_visible=3)
+    for i in range(10):
+        np.add_entry(f"Track {i}", "ok")
+    assert len(np.entries) == 3
