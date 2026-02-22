@@ -6,6 +6,7 @@ mutagen
 tomli
 tomli-w
 spotipy
+textual>=0.50
 
 [ai]
 anthropic

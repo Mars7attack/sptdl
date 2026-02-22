@@ -16,6 +16,7 @@ dependencies = [
     "tomli",
     "tomli-w",
     "spotipy",
+    "textual>=0.50",
 ]
 
 [project.optional-dependencies]

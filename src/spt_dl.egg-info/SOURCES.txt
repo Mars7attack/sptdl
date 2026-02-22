@@ -1,4 +1,181 @@
+.DS_Store
+borissss.csv
+download.py
+manifest.json
+organize.py
+playlists_triees_v2.csv
 pyproject.toml
+docs/plans/2026-02-22-tui-dj-console-design.md
+docs/plans/2026-02-22-tui-dj-console-implementation.md
+downloads/.DS_Store
+playlists/Ancienne qui bouge/ABBA - Gimme! Gimme! Gimme! (A Man After Midnight).mp3
+playlists/Ancienne qui bouge/ABBA - Lay All Your Love On Me (Official Lyric Video).mp3
+playlists/Ancienne qui bouge/ABBA - Voulez-Vous.mp3
+playlists/Ancienne qui bouge/Alabina (feat. Ishtar, Los Niños de Sara) (Original Version).mp3
+playlists/Ancienne qui bouge/Another One Bites The Dust (Remastered 2011).mp3
+playlists/Ancienne qui bouge/Bad (2012 Remaster).mp3
+playlists/Ancienne qui bouge/Bee Gees - Stayin' Alive (Official Music Video).mp3
+playlists/Ancienne qui bouge/Boney M. - Daddy Cool (Sopot Festival 1979).mp3
+playlists/Ancienne qui bouge/Boney M. - Rasputin (Sopot Festival 1979).mp3
+playlists/Ancienne qui bouge/Boney M. - Sunny (Official Audio).mp3
+playlists/Ancienne qui bouge/Britney Spears - ...Baby One More Time (Official Video).mp3
+playlists/Ancienne qui bouge/Carl Douglas - Kung Fu Fighting (Official Visualiser).mp3
+playlists/Ancienne qui bouge/Chagrin D'amour  - Chacun Fait (c'qui Lui Plaît) 1981  Clip Original.mp3
+playlists/Ancienne qui bouge/Cher - Believe (Official Music Video) [4K Remaster].mp3
+playlists/Ancienne qui bouge/Chico & The Gypsies - Bamboleo (Lucenzo Remix).mp3
+playlists/Ancienne qui bouge/Claude François - Cette année là  (Clip officiel).mp3
+playlists/Ancienne qui bouge/Claude François - Je vais à Rio.mp3
+playlists/Ancienne qui bouge/Corona - The Rhythm of the Night (Official Music Video).mp3
+playlists/Ancienne qui bouge/Culture Club - Karma Chameleon (Official Music Video).mp3
+playlists/Ancienne qui bouge/Cyndi Lauper - Girls Just Want To Have Fun (Official Video).mp3
+playlists/Ancienne qui bouge/Céline Dion & Jean-Jacques Goldman - J'irai où tu iras.mp3
+playlists/Ancienne qui bouge/Dead Or Alive - You Spin Me Round (Like a Record) (Official Video).mp3
+playlists/Ancienne qui bouge/Donna  Summer   --    Hot   Stuff  Video  HQ.mp3
+playlists/Ancienne qui bouge/Earth, Wind & Fire - Let's Groove (Official HD Video).mp3
+playlists/Ancienne qui bouge/Earth, Wind & Fire, The Emotions - Boogie Wonderland (Audio).mp3
+playlists/Ancienne qui bouge/Eiffel 65 - Blue (Da Ba Dee) [Gabry Ponte Ice Pop Mix] (Original Video with subtitles).mp3
+playlists/Ancienne qui bouge/Elton John - I'm Still Standing.mp3
+playlists/Ancienne qui bouge/Elton John, Kiki Dee - Don't Go Breaking My Heart (with Kiki Dee).mp3
+playlists/Ancienne qui bouge/Everybody (Backstreet's Back) (Radio Edit).mp3
+playlists/Ancienne qui bouge/GALA - Freed from desire [Official Video].mp3
+playlists/Ancienne qui bouge/Gilbert Montagné - Les sunlights des tropiques (Official Lyric Video).mp3
+playlists/Ancienne qui bouge/Gloria Estefan, Miami Sound Machine - Conga.mp3
+playlists/Ancienne qui bouge/Gloria Gaynor - I Will Survive.mp3
+playlists/Ancienne qui bouge/Gonna Make You Sweat (Everybody Dance Now) (Official HD Video).mp3
+playlists/Ancienne qui bouge/Hermes House Band feat. Dj Otzi - Live Is Life.mp3
+playlists/Ancienne qui bouge/Images - Les démons de minuit (Clip officiel HD).mp3
+playlists/Ancienne qui bouge/Indeep - Last Night A DJ Saved My Life (Official Music Video).mp3
+playlists/Ancienne qui bouge/James Brown - I Got You (I Feel Good) (Visualizer).mp3
+playlists/Ancienne qui bouge/Jean-Jacques Goldman - Quand la musique est bonne (Clip officiel).mp3
+playlists/Ancienne qui bouge/Jennifer Lopez - Let's Get Loud (Official Video).mp3
+playlists/Ancienne qui bouge/Jive Bunny & The Mastermixers ｜ Swing The Mood  ｜ Original Video.mp3
+playlists/Ancienne qui bouge/Joan Jett and the Blackhearts - I Love Rock 'N Roll (Lyrics).mp3
+playlists/Ancienne qui bouge/Kool & The Gang - Celebration.mp3
+playlists/Ancienne qui bouge/Kool & The Gang - Fresh.mp3
+playlists/Ancienne qui bouge/La Compagnie Créole - Le bal masqué (Clip officiel).mp3
+playlists/Ancienne qui bouge/Les Rita Mitsouko - Marcia Baïla (Clip Officiel).mp3
+playlists/Ancienne qui bouge/Lipps Inc. - Funkytown (1980).mp3
+playlists/Ancienne qui bouge/Los Lobos - La Bamba (Original Videoclip).mp3
+playlists/Ancienne qui bouge/Lou Bega - Mambo No. 5 (A Little Bit of...).mp3
+playlists/Ancienne qui bouge/Louise Attaque - J't'emmène au vent (Clip Officiel remasterisé).mp3
+playlists/Ancienne qui bouge/M.C. Hammer - U Can't Touch This.mp3
+playlists/Ancienne qui bouge/Madonna - Hung Up (Official Video) [HD].mp3
+playlists/Ancienne qui bouge/Madonna - Like A Prayer (Official Video).mp3
+playlists/Ancienne qui bouge/Magic System - Premiere Gaou.mp3
+playlists/Ancienne qui bouge/Manau - La tribu de Dana (Clip Officiel remasterisé).mp3
+playlists/Ancienne qui bouge/Matthew Wilder - Break My Stride (Audio).mp3
+playlists/Ancienne qui bouge/Michael Jackson - Beat It (Official 4K Video).mp3
+playlists/Ancienne qui bouge/Michael Jackson - Billie Jean (Official Video).mp3
+playlists/Ancienne qui bouge/Michael Jackson - Don't Stop 'Til You Get Enough (Official Video - Upscaled).mp3
+playlists/Ancienne qui bouge/Michael Jackson - Smooth Criminal (2012 Remaster).mp3
+playlists/Ancienne qui bouge/Michael Jackson - Thriller (Official 4K Video).mp3
+playlists/Ancienne qui bouge/Night Fever (From ＂Saturday Night Fever＂ Soundtrack).mp3
+playlists/Ancienne qui bouge/Part-Time Lover.mp3
+playlists/Ancienne qui bouge/Patrick Hernandez - Born to Be Alive - Official Video (Clip Officiel).mp3
+playlists/Ancienne qui bouge/Plastic Bertrand  - Ça plane pour moi (Official Audio).mp3
+playlists/Ancienne qui bouge/Rachid Taha - Ya Rayah.mp3
+playlists/Ancienne qui bouge/Ray Charles - Hit The Road Jack (Official Lyrics Video).mp3
+playlists/Ancienne qui bouge/Rick James - Super Freak (Official Music Video).mp3
+playlists/Ancienne qui bouge/Scatman (ski-ba-bop-ba-dop-bop) Official Video HD - Scatman John.mp3
+playlists/Ancienne qui bouge/Sexbomb (Peppermint Disco Radio Edit).mp3
+playlists/Ancienne qui bouge/Shaggy - Boombastic (Official Music Video).mp3
+playlists/Ancienne qui bouge/Tears For Fears - Everybody Wants To Rule The World (Official Music Video).mp3
+playlists/Ancienne qui bouge/Technotronic - Pump Up The Jam (Official Music Video).mp3
+playlists/Ancienne qui bouge/That's the Way (I Like It) (2004 Remaster).mp3
+playlists/Ancienne qui bouge/The Buggles - Video Killed The Radio Star (Official Music Video).mp3
+playlists/Ancienne qui bouge/The Jacksons - Blame It On the Boogie (Official Video).mp3
+playlists/Ancienne qui bouge/The Pointer Sisters - I'm So Excited (Official Video).mp3
+playlists/Ancienne qui bouge/The Way You Make Me Feel (2012 Remaster).mp3
+playlists/Ancienne qui bouge/The Weather Girls - It's Raining Men (Official Video).mp3
+playlists/Ancienne qui bouge/Upside Down.mp3
+playlists/Ancienne qui bouge/Village People - YMCA (OFFICIAL Music Video 1978).mp3
+playlists/Ancienne qui bouge/WES-alane - radio mix.mp3
+playlists/Ancienne qui bouge/Wham! - Wake Me Up Before You Go-Go (Official Video).mp3
+playlists/Ancienne qui bouge/What Is Love (7＂ Mix) (Remastered 2025).mp3
+playlists/Ancienne qui bouge/You Should Be Dancing.mp3
+playlists/Moderne qui bouge/Ariana Grande - Break Free feat. Zedd (Audio).mp3
+playlists/Moderne qui bouge/Ariana Grande - Problem ft. Iggy Azalea.mp3
+playlists/Moderne qui bouge/Bellini - Samba De Janeiro.mp3
+playlists/Moderne qui bouge/Beyoncé - Crazy In Love ft. JAY Z.mp3
+playlists/Moderne qui bouge/Black M - Mme Pavoshko (Clip officiel).mp3
+playlists/Moderne qui bouge/Bob Sinclair Rock this party ft Cutee B, Dollarman, Big Ali & Makedah.mp3
+playlists/Moderne qui bouge/Bob Sinclar Ft. Steve Edwards - World Hold On (Fisher Rework) (Official Video).mp3
+playlists/Moderne qui bouge/Britney Spears - Toxic (Official HD Video).mp3
+playlists/Moderne qui bouge/Bruno Mars - 24K Magic (Official Music Video).mp3
+playlists/Moderne qui bouge/Bruno Mars - Locked Out Of Heaven (Official Music Video).mp3
+playlists/Moderne qui bouge/Calvin Harris - Feels (Official Video) ft. Pharrell Williams, Katy Perry, Big Sean.mp3
+playlists/Moderne qui bouge/Carly Rae Jepsen - Call Me Maybe.mp3
+playlists/Moderne qui bouge/Chris Anderson Ft. DJ Robbie - Last Night (Official Madison Song).mp3
+playlists/Moderne qui bouge/Clean Bandit - Rather Be ft. Jess Glynne [Official Video].mp3
+playlists/Moderne qui bouge/Daddy Yankee - Limbo (Video Oficial).mp3
+playlists/Moderne qui bouge/Daft Punk - Get Lucky (Official Audio) ft. Pharrell Williams, Nile Rodgers.mp3
+playlists/Moderne qui bouge/Daft Punk - One More Time (Official Video).mp3
+playlists/Moderne qui bouge/David Guetta Feat. Kid Cudi - Memories (Official Video).mp3
+playlists/Moderne qui bouge/Deorro Ft. Elvis Crespo - Bailar (Official Video).mp3
+playlists/Moderne qui bouge/Dj Assad Ft Alain Ramanisum & Willy William - Li Tourner OFFICIAL VIDEO HD.mp3
+playlists/Moderne qui bouge/Earth, Wind & Fire - September (Official HD Video).mp3
+playlists/Moderne qui bouge/Estelle - American Boy [Feat. Kanye West] [Video].mp3
+playlists/Moderne qui bouge/Fatal Bazooka - Ce matin va être une pure soirée (feat Big Ali, PZK, Dogg Soso) (Clip officiel).mp3
+playlists/Moderne qui bouge/Fetty Wap  - Trap Queen (Official Video) Prod. By Tony Fadd.mp3
+playlists/Moderne qui bouge/Flo Rida - Good Feeling [Official Video].mp3
+playlists/Moderne qui bouge/Flo Rida - Right Round (feat. Ke$ha) (Official Video).mp3
+playlists/Moderne qui bouge/Flo Rida - Whistle [Official Video].mp3
+playlists/Moderne qui bouge/Francky Vincent - Fruit de la passion (Audio Officiel).mp3
+playlists/Moderne qui bouge/Franz Ferdinand - Take Me Out (Video).mp3
+playlists/Moderne qui bouge/GIMS - Sapés comme jamais (Clip officiel) ft. Niska.mp3
+playlists/Moderne qui bouge/Gusttavo Lima - Balada (Tchê Tchê Rere) (Gusttavo Lima e Você - Ao Vivo).mp3
+playlists/Moderne qui bouge/J Balvin, Willy William - Mi Gente (Official Video).mp3
+playlists/Moderne qui bouge/Jimmy Somerville - You Make Me Feel (Mighty Real) [Official Video HD Restoration].mp3
+playlists/Moderne qui bouge/Justin Timberlake - Rock Your Body (Official Video).mp3
+playlists/Moderne qui bouge/K.Maro - Femme Like U (Clip officiel).mp3
+playlists/Moderne qui bouge/Kanye West - Stronger.mp3
+playlists/Moderne qui bouge/Kungs - Don't You Know (Official Video) ft. Jamie N Commons.mp3
+playlists/Moderne qui bouge/Kylie Minogue - Can't Get You Out Of My Head (Official Video).mp3
+playlists/Moderne qui bouge/Lady Gaga - Bad Romance (Official Music Video).mp3
+playlists/Moderne qui bouge/Lucenzo And Don Omar Danza Kuduro.mp3
+playlists/Moderne qui bouge/Lykke Li - I Follow Rivers - Magician Remix [Music Video].mp3
+playlists/Moderne qui bouge/MACKLEMORE & RYAN LEWIS - THRIFT SHOP FEAT. WANZ (OFFICIAL VIDEO).mp3
+playlists/Moderne qui bouge/MC Kevinho - Olha a Explosão (KondZilla) ｜ Official Music Video.mp3
+playlists/Moderne qui bouge/Major Lazer & DJ Snake - Lean On (feat. MØ) [Official 4K Music Video].mp3
+playlists/Moderne qui bouge/Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars.mp3
+playlists/Moderne qui bouge/Marlon Hoffstadt - It's That Time (FISHER Remix).mp3
+playlists/Moderne qui bouge/Maroon 5 - One More Night (Official Music Video).mp3
+playlists/Moderne qui bouge/Maroon 5 - This Love.mp3
+playlists/Moderne qui bouge/Modjo - Lady (Hear Me Tonight) (Official Video).mp3
+playlists/Moderne qui bouge/Moves Like Jagger - Maroon 5 featuring Christina Aguilera.mp3
+playlists/Moderne qui bouge/Outkast - Hey Ya! (Official HD Video).mp3
+playlists/Moderne qui bouge/Pharrell Williams - Happy (from Despicable Me 2) [Ballroom Version].mp3
+playlists/Moderne qui bouge/Pitbull - Feel This Moment (Official Video) ft. Christina Aguilera.mp3
+playlists/Moderne qui bouge/Pitbull - Fireball (Official Video) ft. John Ryan.mp3
+playlists/Moderne qui bouge/Pitbull - Give Me Everything ft. Ne-Yo, Afrojack, Nayer.mp3
+playlists/Moderne qui bouge/Pitbull - Hotel Room Service (Official Video).mp3
+playlists/Moderne qui bouge/Pitbull - International Love (Official Video) ft. Chris Brown.mp3
+playlists/Moderne qui bouge/Pitbull, Ke$ha - Timber (featuring Ke$ha - Official Video).mp3
+playlists/Moderne qui bouge/Portugal. The Man - Feel It Still (Official Music Video).mp3
+playlists/Moderne qui bouge/Rihanna - Don't Stop The Music.mp3
+playlists/Moderne qui bouge/Rihanna - S&M.mp3
+playlists/Moderne qui bouge/Rihanna - SOS (Official Music Video).mp3
+playlists/Moderne qui bouge/Sexion d'assaut - Wati by night.mp3
+playlists/Moderne qui bouge/Sexy pour moi! (Remix).mp3
+playlists/Moderne qui bouge/Shakira - Hips Don't Lie (featuring Wyclef Jean) (Official 4K Video) ft. Wyclef Jean.mp3
+playlists/Moderne qui bouge/Sia - Cheap Thrills (Official Lyric Video) ft. Sean Paul.mp3
+playlists/Moderne qui bouge/Soprano - Cosmo (Clip officiel) #Cosmofolie.mp3
+playlists/Moderne qui bouge/Stromae - Alors on Danse (Radio Edit) (Cheese).mp3
+playlists/Moderne qui bouge/T-Pain - Up Down (Do This All Day) (Audio) ft. B.o.B.mp3
+playlists/Moderne qui bouge/Taio Cruz - Dynamite (Official Video).mp3
+playlists/Moderne qui bouge/The Black Eyed Peas - Let's Get It Started.mp3
+playlists/Moderne qui bouge/The Black Eyed Peas - Pump It (Official Music Video).mp3
+playlists/Moderne qui bouge/The Black Eyed Peas - Rock That Body (Official Music Video).mp3
+playlists/Moderne qui bouge/The Killers - Somebody Told Me (Official Music Video).mp3
+playlists/Moderne qui bouge/Usher - DJ Got Us Fallin' In Love (Official Video) ft. Pitbull.mp3
+playlists/Moderne qui bouge/will.i.am - Scream & Shout ft. Britney Spears.mp3
+playlists/Musique chill/Magic System - Ambiance à l'africaine [CLIP OFFICIEL].mp3
+playlists/Musique chill/Nirvana - Come As You Are (Official Music Video).mp3
+playlists/Musique chill/Sade - Smooth Operator, Single Version (1994) with (lyrics).mp3
+playlists/Musique chill/Tame Impala - The Less I Know The Better (Audio).mp3
+playlists/Musique chill/The White Stripes - Seven Nation Army (Official Music Video).mp3
+playlists/Musique chill/Toto - Africa (Official HD Video).mp3
+playlists/Musique chill/Tyla - Water (Official Music Video).mp3
 src/spt_dl.egg-info/PKG-INFO
 src/spt_dl.egg-info/SOURCES.txt
 src/spt_dl.egg-info/dependency_links.txt
@@ -6,7 +183,44 @@ src/spt_dl.egg-info/entry_points.txt
 src/spt_dl.egg-info/requires.txt
 src/spt_dl.egg-info/top_level.txt
 src/sptdl/__init__.py
+src/sptdl/ai_sorter.py
+src/sptdl/analyzer.py
 src/sptdl/cli.py
 src/sptdl/config.py
+src/sptdl/downloader.py
+src/sptdl/matcher.py
 src/sptdl/models.py
+src/sptdl/pipeline.py
+src/sptdl/spotify_client.py
+src/sptdl/state_store.py
+src/sptdl/tagger.py
+src/sptdl/__pycache__/__init__.cpython-313.pyc
+src/sptdl/__pycache__/ai_sorter.cpython-313.pyc
+src/sptdl/__pycache__/analyzer.cpython-313.pyc
+src/sptdl/__pycache__/cli.cpython-313.pyc
+src/sptdl/__pycache__/config.cpython-313.pyc
+src/sptdl/__pycache__/downloader.cpython-313.pyc
+src/sptdl/__pycache__/matcher.cpython-313.pyc
+src/sptdl/__pycache__/models.cpython-313.pyc
+src/sptdl/__pycache__/pipeline.cpython-313.pyc
+src/sptdl/__pycache__/spotify_client.cpython-313.pyc
+src/sptdl/__pycache__/state_store.cpython-313.pyc
+src/sptdl/__pycache__/tagger.cpython-313.pyc
 src/sptdl/exporters/__init__.py
+src/sptdl/exporters/csv_export.py
+src/sptdl/exporters/m3u.py
+src/sptdl/exporters/serato_crate.py
+src/sptdl/exporters/__pycache__/__init__.cpython-313.pyc
+src/sptdl/exporters/__pycache__/csv_export.cpython-313.pyc
+src/sptdl/exporters/__pycache__/m3u.cpython-313.pyc
+src/sptdl/exporters/__pycache__/serato_crate.cpython-313.pyc
+tests/test_ai_sorter.py
+tests/test_cli.py
+tests/test_config.py
+tests/test_exporters.py
+tests/test_matcher.py
+tests/__pycache__/test_ai_sorter.cpython-313-pytest-9.0.2.pyc
+tests/__pycache__/test_cli.cpython-313-pytest-9.0.2.pyc
+tests/__pycache__/test_config.cpython-313-pytest-9.0.2.pyc
+tests/__pycache__/test_exporters.cpython-313-pytest-9.0.2.pyc
+tests/__pycache__/test_matcher.cpython-313-pytest-9.0.2.pyc
