@@ -23,3 +23,24 @@ def test_pipeline_config_dataclass():
 def test_dashboard_screen_instantiates():
     screen = DashboardScreen()
     assert screen is not None
+
+
+from sptdl.tui.app import SptdlApp
+
+
+def test_app_instantiates():
+    app = SptdlApp()
+    assert app is not None
+
+
+def test_app_has_css():
+    app = SptdlApp()
+    assert app.CSS is not None
+    assert "background" in app.CSS
+
+
+def test_cli_callback_invoke_flag():
+    """The CLI callback should set invoke_without_command=True."""
+    from sptdl.cli import app as cli_app
+    assert cli_app.registered_callback is not None
+    assert cli_app.registered_callback.invoke_without_command is True

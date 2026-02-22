@@ -28,8 +28,9 @@ app.add_typer(profile_app, name="profile")
 _state: dict = {}
 
 
-@app.callback()
+@app.callback(invoke_without_command=True)
 def main(
+    ctx: typer.Context,
     config: Annotated[
         Optional[Path],
         typer.Option("--config", help="Chemin vers un fichier config TOML custom"),
@@ -42,6 +43,10 @@ def main(
     """CLI DJ intelligent pour telecharger et trier de la musique Spotify."""
     set_runtime_config_path(config)
     _state["log_level"] = log_level
+
+    if ctx.invoked_subcommand is None:
+        from sptdl.tui.app import SptdlApp
+        SptdlApp().run()
 
 
 # ── auth ────────────────────────────────────────────────────────────
