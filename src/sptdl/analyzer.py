@@ -10,6 +10,10 @@ from sptdl.models import AudioFeatures, DJProfile, DownloadResult, TrackRecord
 
 console = Console()
 
+import logging
+
+log = logging.getLogger(__name__)
+
 
 # ── DJ Profiles ─────────────────────────────────────────────────────
 
@@ -99,6 +103,7 @@ def analyze_tracks(
     - File duration validation
     """
     results: dict[str, AudioFeatures] = {}
+    log.info("Analyzing %d tracks", len(tracks))
 
     for track in tracks:
         dr = download_results.get(track.track_uri)
@@ -108,6 +113,7 @@ def analyze_tracks(
         features = _analyze_single(track, dr.local_path)
         results[track.track_uri] = features
 
+    log.info("Analysis done: %d tracks analyzed", len(results))
     console.print(f"Analyse: [green]{len(results)}[/green] pistes analysees")
     return results
 
@@ -133,6 +139,7 @@ def _analyze_single(track: TrackRecord, file_path: Path) -> AudioFeatures:
     # Vocal/instrumental proxy from title
     features.vocal_instrumental = _estimate_vocal_instrumental(track)
 
+    log.debug("Analyzed %s: energy=%.2f dance=%.2f bpm=%s", track.title, features.energy, features.danceability, features.bpm)
     return features
 
 
@@ -205,6 +212,8 @@ def _try_detect_bpm(file_path: Path) -> float | None:
         tempo, _ = librosa.beat.beat_track(y=y, sr=sr)
         return float(tempo[0]) if hasattr(tempo, '__len__') else float(tempo)
     except ImportError:
+        log.debug("librosa not available, skipping BPM detection")
         return None
-    except Exception:
+    except Exception as e:
+        log.debug("BPM detection failed for %s: %s", file_path, e)
         return None

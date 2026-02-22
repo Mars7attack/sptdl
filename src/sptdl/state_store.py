@@ -11,6 +11,10 @@ from sptdl.models import RunState
 
 console = Console()
 
+import logging
+
+log = logging.getLogger(__name__)
+
 
 def state_path(out_dir: Path) -> Path:
     """Return the path to the state file for a given output directory."""
@@ -26,6 +30,7 @@ def save_state(state: RunState, out_dir: Path) -> Path:
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "w", encoding="utf-8") as f:
         json.dump(state.model_dump(mode="json"), f, ensure_ascii=False, indent=2)
+    log.debug("State saved: phase=%s, manifest=%s", state.phase, state.manifest_id)
     return p
 
 
@@ -37,8 +42,11 @@ def load_state(out_dir: Path) -> RunState | None:
     try:
         with open(p, encoding="utf-8") as f:
             data = json.load(f)
-        return RunState.model_validate(data)
+        result = RunState.model_validate(data)
+        log.debug("State loaded: phase=%s", result.phase)
+        return result
     except Exception as e:
+        log.warning("Corrupt state file, starting fresh: %s", e)
         console.print(f"[yellow]Warning: etat corrompu, redemarrage propre: {e}[/yellow]")
         return None
 

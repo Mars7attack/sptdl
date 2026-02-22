@@ -17,6 +17,10 @@ from sptdl.models import DownloadResult, TrackRecord
 
 console = Console()
 
+import logging
+
+log = logging.getLogger(__name__)
+
 # yt-dlp base flags matching the original download.py behaviour
 _YDL_BASE_FLAGS: list[str] = [
     "--extract-audio",
@@ -120,6 +124,7 @@ def _download_single(
     # Check for already-downloaded file
     existing = _find_existing_file(track, audio_dir)
     if existing is not None:
+        log.debug("Skipping %s - already exists at %s", track.title, existing)
         console.print(
             f"  [dim]SKIP[/dim] {track.title} -- already exists"
         )
@@ -134,12 +139,15 @@ def _download_single(
     queries = _build_search_queries(track)
     last_error = ""
     total_attempts = 0
+    log.info("Downloading: %s - %s", track.title, " ".join(track.artists))
 
     for query in queries:
         for attempt in range(1, max_retries + 1):
             total_attempts += 1
+            log.debug("yt-dlp query: %s", query)
             try:
                 path = _run_ytdlp(query, audio_dir)
+                log.debug("yt-dlp succeeded: %s -> %s", track.title, path)
                 console.print(
                     f"  [green]OK[/green] {track.title} "
                     f"[dim](attempt {total_attempts})[/dim]"
@@ -155,6 +163,7 @@ def _download_single(
                 )
             except subprocess.CalledProcessError as exc:
                 last_error = (exc.stderr or str(exc))[:300]
+                log.warning("yt-dlp attempt %d failed for %s: %s", total_attempts, track.title, exc.stderr or str(exc))
                 if attempt < max_retries:
                     backoff = 2 ** (attempt - 1)  # 1s, 2s, 4s ...
                     console.print(
@@ -165,6 +174,7 @@ def _download_single(
                     time.sleep(backoff)
 
     # All queries and retries exhausted
+    log.error("Download failed after %d attempts: %s - %s. Last error: %s", total_attempts, track.title, " ".join(track.artists), last_error)
     console.print(f"  [red]FAIL[/red] {track.title} -- {last_error[:80]}")
     return DownloadResult(
         track=track,
@@ -224,6 +234,7 @@ def download_tracks(
         f"[bold]Downloading {len(to_download)} track(s) "
         f"({concurrency} workers, max {max_retries} retries) ...[/bold]"
     )
+    log.info("Starting download batch: %d tracks, %d workers, max %d retries", len(to_download), concurrency, max_retries)
 
     with ThreadPoolExecutor(max_workers=concurrency) as pool:
         future_to_track = {
@@ -236,6 +247,7 @@ def download_tracks(
             try:
                 result = future.result()
             except Exception as exc:  # noqa: BLE001
+                log.error("Thread error for %s: %s", track.title, exc, exc_info=True)
                 result = DownloadResult(
                     track=track,
                     status="failed",
@@ -255,5 +267,6 @@ def download_tracks(
         f"{skipped} skipped, {failed} failed "
         f"(out of {len(results)} total)"
     )
+    log.info("Download batch done: %d completed, %d skipped, %d failed", completed, skipped, failed)
 
     return results

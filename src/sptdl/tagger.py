@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 from pathlib import Path
+from urllib.parse import urlparse
 
 import httpx
 from rich.console import Console
@@ -11,6 +12,10 @@ from rich.console import Console
 from sptdl.models import DownloadResult, TagResult, TrackRecord
 
 console = Console()
+
+import logging
+
+log = logging.getLogger(__name__)
 
 AUDIO_EXTENSIONS = {".opus", ".ogg", ".m4a", ".mp4", ".mp3", ".flac", ".webm"}
 
@@ -32,6 +37,7 @@ def tag_tracks(
 
     tagged = sum(1 for r in results.values() if r.success)
     failed = sum(1 for r in results.values() if not r.success)
+    log.info("Tagging done: %d ok, %d failed", tagged, failed)
     console.print(
         f"Tags: [green]{tagged}[/green] OK"
         + (f", [red]{failed}[/red] erreurs" if failed else "")
@@ -69,6 +75,7 @@ def tag_single(track: TrackRecord, file_path: Path) -> TagResult:
                 error=f"Format non supporte: {suffix}",
             )
 
+        log.debug("Tagged %s (%s format)", file_path.name, tag_format)
         return TagResult(
             track_uri=track.track_uri,
             tagged_path=file_path,
@@ -76,6 +83,7 @@ def tag_single(track: TrackRecord, file_path: Path) -> TagResult:
             success=True,
         )
     except Exception as e:
+        log.warning("Tag failed for %s: %s", file_path.name, e, exc_info=True)
         console.print(
             f"[yellow]Warning:[/yellow] tag echoue pour {file_path.name}: {e}"
         )
@@ -88,11 +96,16 @@ def tag_single(track: TrackRecord, file_path: Path) -> TagResult:
 
 def _download_artwork(url: str) -> bytes | None:
     """Download album artwork from URL. Returns image bytes or None."""
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return None
+
     try:
         resp = httpx.get(url, timeout=10, follow_redirects=True)
         resp.raise_for_status()
         return resp.content
-    except Exception:
+    except Exception as e:
+        log.debug("Artwork download failed for %s: %s", url, e)
         return None
 
 

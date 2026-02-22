@@ -11,6 +11,10 @@ from sptdl.models import AudioFeatures, DJProfile, SortDecision, TrackRecord
 
 console = Console()
 
+import logging
+
+log = logging.getLogger(__name__)
+
 
 # ── Provider Protocol ───────────────────────────────────────────────
 
@@ -248,6 +252,7 @@ def _parse_ai_response(text: str, provider: str) -> list[SortDecision]:
     try:
         data = json.loads(text)
     except json.JSONDecodeError as e:
+        log.error("AI JSON parse error (%s): %s. Raw response: %s", provider, e, text[:2000])
         console.print(f"[red]Erreur parsing JSON IA ({provider}):[/red] {e}")
         console.print(f"[dim]Reponse brute: {text[:500]}[/dim]")
         return []
@@ -259,6 +264,7 @@ def _parse_ai_response(text: str, provider: str) -> list[SortDecision]:
                 data = data[key]
                 break
         else:
+            log.error("Unexpected AI JSON format from %s: keys=%s", provider, list(data.keys()) if isinstance(data, dict) else type(data))
             console.print(f"[red]Format JSON inattendu de {provider}[/red]")
             return []
 
@@ -275,6 +281,7 @@ def _parse_ai_response(text: str, provider: str) -> list[SortDecision]:
                 provider_used=provider,
             ))
         except (KeyError, ValueError) as e:
+            log.warning("Invalid AI sort item: %s", e)
             console.print(f"[yellow]Warning: item invalide ignore: {e}[/yellow]")
 
     return decisions
@@ -289,6 +296,7 @@ def heuristic_sort(
     profile: DJProfile,
 ) -> list[SortDecision]:
     """Deterministic heuristic sort when AI is unavailable."""
+    log.info("Heuristic sort: %d tracks, profile=%s", len(tracks), profile.name)
     # Score tracks by energy
     scored = []
     for track in tracks:
@@ -389,24 +397,31 @@ def sort_tracks_ai(
     # Retry loop
     import time
 
+    log.info("AI sort: using %s for %d tracks (profile=%s)", active_provider_name, len(tracks), profile.name)
+
     for attempt in range(max_retries):
         try:
+            log.debug("AI sort attempt %d/%d", attempt + 1, max_retries)
             console.print(
                 f"[cyan]Tri IA ({active_provider_name})...[/cyan]"
                 + (f" tentative {attempt + 1}/{max_retries}" if attempt > 0 else "")
             )
             decisions = provider.sort_tracks(track_data, profile, style_prompt)
             if decisions:
+                log.info("AI sort success: %d decisions from %s", len(decisions), active_provider_name)
                 console.print(f"[green]Tri IA OK:[/green] {len(decisions)} decisions")
                 return decisions
+            log.warning("AI sort returned empty response, retrying")
             console.print("[yellow]Reponse IA vide, retry...[/yellow]")
         except Exception as e:
+            log.error("AI sort error (attempt %d): %s", attempt + 1, e, exc_info=True)
             console.print(f"[yellow]Erreur IA: {e}[/yellow]")
             if attempt < max_retries - 1:
                 wait = 2 ** attempt
                 console.print(f"[dim]Retry dans {wait}s...[/dim]")
                 time.sleep(wait)
 
+    log.warning("AI unavailable after %d retries, falling back to heuristic", max_retries)
     console.print("[yellow]IA indisponible apres retries, fallback heuristique[/yellow]")
     return heuristic_sort(tracks, features, profile)
 

@@ -28,15 +28,18 @@ class SptdlApp(App):
         dashboard = DashboardScreen()
         self.switch_screen(dashboard)
         self.run_worker(
-            self._run_pipeline(config, dashboard),
+            lambda: self._run_pipeline(config, dashboard),
             name="pipeline",
             exclusive=True,
+            thread=True,
         )
 
-    async def _run_pipeline(
+    def _run_pipeline(
         self, config: PipelineConfig, dashboard: DashboardScreen
     ) -> None:
         """Execute the pipeline with real-time TUI updates."""
+        import os
+
         from sptdl.spotify_client import (
             deduplicate_tracks,
             ingest_csv,
@@ -44,7 +47,25 @@ class SptdlApp(App):
             save_manifest,
         )
 
+        # ── Save API key if requested ──────────────────────
+        if config.ai_api_key and config.save_api_key and config.ai_provider:
+            from sptdl.config import save_api_key_to_dotenv
+            save_api_key_to_dotenv(config.ai_provider, config.ai_api_key)
+
+        # ── Set API key in env for this run ────────────────
+        if config.ai_api_key and config.ai_provider:
+            env_map = {
+                "claude": "SPTDL_ANTHROPIC_API_KEY",
+                "openai": "SPTDL_OPENAI_API_KEY",
+                "gemini": "SPTDL_GEMINI_API_KEY",
+            }
+            env_var = env_map.get(config.ai_provider)
+            if env_var:
+                os.environ[env_var] = config.ai_api_key
+
         out_dir = Path("output")
+        from sptdl.log import setup_logging
+        setup_logging(out_dir)
         audio_dir = out_dir / "audio"
         export_dir = out_dir / "exports"
         manifest_path = out_dir / "manifest.json"
@@ -120,6 +141,8 @@ class SptdlApp(App):
             features,
             dj_profile,
             style_prompt=config.style_prompt or None,
+            provider_name=config.ai_provider or None,
+            no_ai=config.no_ai,
         )
         dashboard.update_vu("sort", track_count, track_count, "DONE")
 

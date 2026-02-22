@@ -12,6 +12,10 @@ from sptdl.models import Manifest, TrackRecord
 
 console = Console()
 
+import logging
+
+log = logging.getLogger(__name__)
+
 
 # ── CSV ingestion ───────────────────────────────────────────────────
 
@@ -23,6 +27,7 @@ def ingest_csv(csv_path: Path) -> Manifest:
     - Full Exportify: has Track URI, ISRC, Album, etc.
     - Minimal sorted: has Track Name, Artist Name(s), Playlist
     """
+    log.info("Ingesting CSV: %s", csv_path)
     tracks: list[TrackRecord] = []
 
     with open(csv_path, newline="", encoding="utf-8") as f:
@@ -42,6 +47,7 @@ def ingest_csv(csv_path: Path) -> Manifest:
         source_ref=str(csv_path),
         tracks=tracks,
     )
+    log.info("CSV ingested: %d tracks from %s", len(tracks), csv_path.name)
     console.print(
         f"[green]{len(tracks)}[/green] pistes chargees depuis [cyan]{csv_path.name}[/cyan]"
     )
@@ -62,7 +68,7 @@ def _parse_csv_row(
     artists = [a.strip() for a in artists_raw.split(",") if a.strip()]
 
     # Track URI
-    track_uri = row.get("Track URI", f"local:csv:{rank}").strip()
+    track_uri = row.get("Track URI", "").strip() or f"local:csv:{rank}"
 
     # ISRC
     isrc = row.get("ISRC", "").strip() or None
@@ -125,6 +131,8 @@ def ingest_spotify_url(url: str) -> Manifest:
 
     from sptdl.config import ensure_config
 
+    log.info("Ingesting Spotify URL: %s", url)
+
     config = ensure_config()
     if not config.spotify.client_id:
         raise RuntimeError(
@@ -147,18 +155,29 @@ def ingest_spotify_url(url: str) -> Manifest:
     # Parse URL to determine type
     spotify_id, resource_type = _parse_spotify_url(url)
 
-    if resource_type == "playlist":
-        tracks = _fetch_playlist_tracks(sp, spotify_id)
-    elif resource_type == "album":
-        tracks = _fetch_album_tracks(sp, spotify_id)
-    else:
-        raise ValueError(f"Type de ressource Spotify non supporte: {resource_type}")
+    try:
+        if resource_type == "playlist":
+            tracks = _fetch_playlist_tracks(sp, spotify_id)
+        elif resource_type == "album":
+            tracks = _fetch_album_tracks(sp, spotify_id)
+        else:
+            raise ValueError(f"Type de ressource Spotify non supporte: {resource_type}")
+    except spotipy.SpotifyException as exc:
+        log.error("Spotify API error (HTTP %d): %s", exc.http_status, exc)
+        if exc.http_status == 403 and resource_type == "playlist":
+            raise RuntimeError(
+                "Acces refuse aux items de cette playlist Spotify (403). "
+                "Verifiez le compte connecte, les droits/partage de la playlist, "
+                "et Users and Access dans le dashboard Spotify (mode dev)."
+            ) from exc
+        raise
 
     manifest = Manifest(
         source="spotify_url",
         source_ref=url,
         tracks=tracks,
     )
+    log.info("Spotify ingested: %d tracks", len(tracks))
     console.print(
         f"[green]{len(tracks)}[/green] pistes chargees depuis Spotify"
     )
@@ -179,7 +198,9 @@ def _parse_spotify_url(url: str) -> tuple[str, str]:
 
     for i, part in enumerate(parts):
         if part in ("playlist", "album", "track") and i + 1 < len(parts):
-            return parts[i + 1], part
+            spotify_id, resource_type = parts[i + 1], part
+            log.debug("Parsed Spotify URL: id=%s, type=%s", spotify_id, resource_type)
+            return spotify_id, resource_type
 
     raise ValueError(f"URL Spotify invalide: {url}")
 
@@ -187,16 +208,20 @@ def _parse_spotify_url(url: str) -> tuple[str, str]:
 def _fetch_playlist_tracks(sp: "spotipy.Spotify", playlist_id: str) -> list[TrackRecord]:
     """Fetch all tracks from a Spotify playlist, handling pagination."""
     tracks: list[TrackRecord] = []
-    results = sp.playlist_tracks(playlist_id)
+    results = _playlist_items_request(sp, playlist_id)
     rank = 0
 
     while results:
-        for item in results.get("items", []):
-            track_data = item.get("track")
-            if not track_data or track_data.get("is_local"):
+        for row in results.get("items", []):
+            item_data = row.get("item")
+            if not item_data:
+                continue
+            if row.get("is_local"):
+                continue
+            if item_data.get("type") != "track":
                 continue
             rank += 1
-            tracks.append(_spotify_track_to_record(track_data, item, rank))
+            tracks.append(_spotify_track_to_record(item_data, row, rank))
 
         if results.get("next"):
             results = sp.next(results)
@@ -204,6 +229,19 @@ def _fetch_playlist_tracks(sp: "spotipy.Spotify", playlist_id: str) -> list[Trac
             break
 
     return tracks
+
+
+def _playlist_items_request(sp: "spotipy.Spotify", playlist_id: str) -> dict:
+    """Request playlist items via the true /items endpoint.
+
+    Some Spotipy versions map ``playlist_items`` to ``/tracks`` internally.
+    We force ``/items`` through the low-level API path to avoid that behavior.
+    """
+    if hasattr(sp, "_get"):
+        get_id = getattr(sp, "_get_id", None)
+        playlist_ref = get_id("playlist", playlist_id) if callable(get_id) else playlist_id
+        return sp._get(f"playlists/{playlist_ref}/items")
+    return sp.playlist_items(playlist_id)
 
 
 def _fetch_album_tracks(sp: "spotipy.Spotify", album_id: str) -> list[TrackRecord]:
@@ -283,9 +321,10 @@ def deduplicate_tracks(tracks: list[TrackRecord]) -> list[TrackRecord]:
 
     for track in tracks:
         # Check URI
-        if track.track_uri in seen_uris:
-            continue
-        seen_uris.add(track.track_uri)
+        if track.track_uri:
+            if track.track_uri in seen_uris:
+                continue
+            seen_uris.add(track.track_uri)
 
         # Check ISRC
         if track.isrc:
@@ -303,6 +342,7 @@ def deduplicate_tracks(tracks: list[TrackRecord]) -> list[TrackRecord]:
 
     removed = len(tracks) - len(unique)
     if removed > 0:
+        log.info("Dedup: %d -> %d tracks (%d removed)", len(tracks), len(unique), removed)
         console.print(f"[yellow]{removed}[/yellow] doublons retires")
     return unique
 
@@ -325,6 +365,7 @@ def save_manifest(manifest: Manifest, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(manifest.model_dump(mode="json"), f, ensure_ascii=False, indent=2)
+    log.debug("Manifest saved: %s", path)
     console.print(f"Manifest sauvegarde: [cyan]{path}[/cyan]")
 
 

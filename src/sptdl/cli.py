@@ -438,6 +438,9 @@ def run(
         )
         raise typer.Exit(1)
 
+    from sptdl.log import setup_logging
+    setup_logging(out_dir)
+
     from sptdl.pipeline import run_pipeline
 
     run_pipeline(
