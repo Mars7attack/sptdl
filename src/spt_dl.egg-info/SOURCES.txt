@@ -1,0 +1,12 @@
+pyproject.toml
+src/spt_dl.egg-info/PKG-INFO
+src/spt_dl.egg-info/SOURCES.txt
+src/spt_dl.egg-info/dependency_links.txt
+src/spt_dl.egg-info/entry_points.txt
+src/spt_dl.egg-info/requires.txt
+src/spt_dl.egg-info/top_level.txt
+src/sptdl/__init__.py
+src/sptdl/cli.py
+src/sptdl/config.py
+src/sptdl/models.py
+src/sptdl/exporters/__init__.py

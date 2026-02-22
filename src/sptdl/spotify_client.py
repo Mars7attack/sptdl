@@ -1,0 +1,335 @@
+"""Spotify ingestion: CSV parsing and OAuth API client."""
+
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+from rich.console import Console
+
+from sptdl.models import Manifest, TrackRecord
+
+console = Console()
+
+
+# ── CSV ingestion ───────────────────────────────────────────────────
+
+
+def ingest_csv(csv_path: Path) -> Manifest:
+    """Parse a Spotify CSV export (Exportify format) into a Manifest.
+
+    Supports two CSV formats:
+    - Full Exportify: has Track URI, ISRC, Album, etc.
+    - Minimal sorted: has Track Name, Artist Name(s), Playlist
+    """
+    tracks: list[TrackRecord] = []
+
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames is None:
+            raise ValueError(f"CSV vide ou invalide: {csv_path}")
+
+        fields = set(reader.fieldnames)
+
+        for rank, row in enumerate(reader, 1):
+            track = _parse_csv_row(row, fields, rank)
+            if track:
+                tracks.append(track)
+
+    manifest = Manifest(
+        source="csv",
+        source_ref=str(csv_path),
+        tracks=tracks,
+    )
+    console.print(
+        f"[green]{len(tracks)}[/green] pistes chargees depuis [cyan]{csv_path.name}[/cyan]"
+    )
+    return manifest
+
+
+def _parse_csv_row(
+    row: dict[str, str], fields: set[str], rank: int
+) -> TrackRecord | None:
+    """Parse a single CSV row into a TrackRecord."""
+    # Extract title
+    title = row.get("Track Name", "").strip()
+    if not title:
+        return None
+
+    # Extract artists (comma-separated)
+    artists_raw = row.get("Artist Name(s)", "").strip()
+    artists = [a.strip() for a in artists_raw.split(",") if a.strip()]
+
+    # Track URI
+    track_uri = row.get("Track URI", f"local:csv:{rank}").strip()
+
+    # ISRC
+    isrc = row.get("ISRC", "").strip() or None
+
+    # Album
+    album = row.get("Album Name", "").strip()
+
+    # Duration
+    duration_str = row.get("Track Duration (ms)", "0").strip()
+    try:
+        duration_ms = int(duration_str)
+    except ValueError:
+        duration_ms = 0
+
+    # Playlist source (from sorted CSV)
+    playlist_source = row.get("Playlist", "").strip()
+
+    # Album art
+    album_art_url = row.get("Album Image URL", "").strip()
+
+    # Popularity
+    pop_str = row.get("Popularity", "0").strip()
+    try:
+        popularity = int(pop_str)
+    except ValueError:
+        popularity = 0
+
+    # Explicit
+    explicit = row.get("Explicit", "").strip().lower() == "true"
+
+    # Added at
+    added_at = row.get("Added At", "").strip()
+
+    return TrackRecord(
+        track_uri=track_uri,
+        isrc=isrc,
+        title=title,
+        artists=artists,
+        album=album,
+        duration_ms=duration_ms,
+        playlist_source=playlist_source,
+        source_rank=rank,
+        album_art_url=album_art_url,
+        popularity=popularity,
+        explicit=explicit,
+        added_at=added_at,
+    )
+
+
+# ── Spotify API ingestion ──────────────────────────────────────────
+
+
+def ingest_spotify_url(url: str) -> Manifest:
+    """Fetch tracks from a Spotify playlist/album URL via the API.
+
+    Requires Spotify OAuth credentials in config.
+    """
+    import spotipy
+    from spotipy.oauth2 import SpotifyOAuth
+
+    from sptdl.config import ensure_config
+
+    config = ensure_config()
+    if not config.spotify.client_id:
+        raise RuntimeError(
+            "Spotify client_id non configure. "
+            "Lancez 'sptdl auth spotify' ou configurez ~/.config/sptdl/config.toml"
+        )
+
+    sp = spotipy.Spotify(
+        auth_manager=SpotifyOAuth(
+            client_id=config.spotify.client_id,
+            client_secret=config.spotify.client_secret,
+            redirect_uri=config.spotify.redirect_uri,
+            scope="playlist-read-private playlist-read-collaborative user-library-read",
+            cache_path=str(
+                Path.home() / ".config" / "sptdl" / ".spotify_cache"
+            ),
+        )
+    )
+
+    # Parse URL to determine type
+    spotify_id, resource_type = _parse_spotify_url(url)
+
+    if resource_type == "playlist":
+        tracks = _fetch_playlist_tracks(sp, spotify_id)
+    elif resource_type == "album":
+        tracks = _fetch_album_tracks(sp, spotify_id)
+    else:
+        raise ValueError(f"Type de ressource Spotify non supporte: {resource_type}")
+
+    manifest = Manifest(
+        source="spotify_url",
+        source_ref=url,
+        tracks=tracks,
+    )
+    console.print(
+        f"[green]{len(tracks)}[/green] pistes chargees depuis Spotify"
+    )
+    return manifest
+
+
+def _parse_spotify_url(url: str) -> tuple[str, str]:
+    """Extract Spotify ID and resource type from a URL or URI."""
+    # Handle spotify:playlist:xxx format
+    if url.startswith("spotify:"):
+        parts = url.split(":")
+        if len(parts) >= 3:
+            return parts[2], parts[1]
+
+    # Handle https://open.spotify.com/playlist/xxx?si=...
+    url = url.split("?")[0].rstrip("/")
+    parts = url.split("/")
+
+    for i, part in enumerate(parts):
+        if part in ("playlist", "album", "track") and i + 1 < len(parts):
+            return parts[i + 1], part
+
+    raise ValueError(f"URL Spotify invalide: {url}")
+
+
+def _fetch_playlist_tracks(sp: "spotipy.Spotify", playlist_id: str) -> list[TrackRecord]:
+    """Fetch all tracks from a Spotify playlist, handling pagination."""
+    tracks: list[TrackRecord] = []
+    results = sp.playlist_tracks(playlist_id)
+    rank = 0
+
+    while results:
+        for item in results.get("items", []):
+            track_data = item.get("track")
+            if not track_data or track_data.get("is_local"):
+                continue
+            rank += 1
+            tracks.append(_spotify_track_to_record(track_data, item, rank))
+
+        if results.get("next"):
+            results = sp.next(results)
+        else:
+            break
+
+    return tracks
+
+
+def _fetch_album_tracks(sp: "spotipy.Spotify", album_id: str) -> list[TrackRecord]:
+    """Fetch all tracks from a Spotify album."""
+    album = sp.album(album_id)
+    tracks: list[TrackRecord] = []
+    results = album.get("tracks", {})
+    album_name = album.get("name", "")
+    album_art = ""
+    if album.get("images"):
+        album_art = album["images"][0].get("url", "")
+    rank = 0
+
+    while results:
+        for track_data in results.get("items", []):
+            rank += 1
+            tracks.append(
+                TrackRecord(
+                    track_uri=track_data.get("uri", ""),
+                    isrc=None,
+                    title=track_data.get("name", ""),
+                    artists=[a["name"] for a in track_data.get("artists", [])],
+                    album=album_name,
+                    duration_ms=track_data.get("duration_ms", 0),
+                    source_rank=rank,
+                    album_art_url=album_art,
+                    explicit=track_data.get("explicit", False),
+                )
+            )
+
+        if results.get("next"):
+            results = sp.next(results)
+        else:
+            break
+
+    return tracks
+
+
+def _spotify_track_to_record(
+    track: dict, item: dict, rank: int
+) -> TrackRecord:
+    """Convert a Spotify API track object to a TrackRecord."""
+    album = track.get("album", {})
+    album_art = ""
+    if album.get("images"):
+        album_art = album["images"][0].get("url", "")
+
+    isrc = None
+    ext_ids = track.get("external_ids", {})
+    if ext_ids:
+        isrc = ext_ids.get("isrc")
+
+    return TrackRecord(
+        track_uri=track.get("uri", ""),
+        isrc=isrc,
+        title=track.get("name", ""),
+        artists=[a["name"] for a in track.get("artists", [])],
+        album=album.get("name", ""),
+        duration_ms=track.get("duration_ms", 0),
+        source_rank=rank,
+        album_art_url=album_art,
+        popularity=track.get("popularity", 0),
+        explicit=track.get("explicit", False),
+        added_at=item.get("added_at", ""),
+    )
+
+
+# ── Deduplication ──────────────────────────────────────────────────
+
+
+def deduplicate_tracks(tracks: list[TrackRecord]) -> list[TrackRecord]:
+    """Deduplicate tracks by URI, then ISRC, then fuzzy title+artist."""
+    seen_uris: set[str] = set()
+    seen_isrcs: set[str] = set()
+    seen_fuzzy: set[str] = set()
+    unique: list[TrackRecord] = []
+
+    for track in tracks:
+        # Check URI
+        if track.track_uri in seen_uris:
+            continue
+        seen_uris.add(track.track_uri)
+
+        # Check ISRC
+        if track.isrc:
+            if track.isrc in seen_isrcs:
+                continue
+            seen_isrcs.add(track.isrc)
+
+        # Check fuzzy key (normalized title + first artist)
+        fuzzy_key = _fuzzy_key(track)
+        if fuzzy_key in seen_fuzzy:
+            continue
+        seen_fuzzy.add(fuzzy_key)
+
+        unique.append(track)
+
+    removed = len(tracks) - len(unique)
+    if removed > 0:
+        console.print(f"[yellow]{removed}[/yellow] doublons retires")
+    return unique
+
+
+def _fuzzy_key(track: TrackRecord) -> str:
+    """Generate a normalized key for fuzzy dedup."""
+    title = track.title.lower().strip()
+    artist = track.artists[0].lower().strip() if track.artists else ""
+    # Remove common suffixes
+    for suffix in (" - remastered", " - remaster", " - radio edit", " (remastered)"):
+        title = title.replace(suffix, "")
+    return f"{title}||{artist}"
+
+
+# ── Manifest I/O ───────────────────────────────────────────────────
+
+
+def save_manifest(manifest: Manifest, path: Path) -> None:
+    """Save a manifest to a JSON file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(manifest.model_dump(mode="json"), f, ensure_ascii=False, indent=2)
+    console.print(f"Manifest sauvegarde: [cyan]{path}[/cyan]")
+
+
+def load_manifest(path: Path) -> Manifest:
+    """Load a manifest from a JSON file."""
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    return Manifest.model_validate(data)

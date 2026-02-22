@@ -1,0 +1,2809 @@
+{
+  "id": "5c5869b5-0245-4f12-ae8a-df91a952797f",
+  "created_at": "2026-02-22T02:35:36.457275+00:00",
+  "source": "csv",
+  "source_ref": "borissss.csv",
+  "tracks": [
+    {
+      "track_uri": "spotify:track:5vdp5UmvTsnMEMESIF2Ym7",
+      "isrc": "GBUM71029605",
+      "title": "Another One Bites The Dust - Remastered 2011",
+      "artists": [
+        "Queen"
+      ],
+      "album": "The Game (2011 Remaster)",
+      "duration_ms": 214653,
+      "playlist_source": "",
+      "source_rank": 1,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273056e90910cbaf5c5b892aeba",
+      "popularity": 82,
+      "explicit": false,
+      "added_at": "2026-02-20T18:50:41Z"
+    },
+    {
+      "track_uri": "spotify:track:2RsAajgo0g7bMCHxwH3Sk0",
+      "isrc": "USGF19942503",
+      "title": "Come As You Are",
+      "artists": [
+        "Nirvana"
+      ],
+      "album": "Nevermind (Remastered)",
+      "duration_ms": 218920,
+      "playlist_source": "",
+      "source_rank": 2,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273fbc71c99f9c1296c56dd51b6",
+      "popularity": 83,
+      "explicit": false,
+      "added_at": "2026-02-20T18:51:16Z"
+    },
+    {
+      "track_uri": "spotify:track:2dMLZBAf1mnrtviUHiwd7J",
+      "isrc": "CAC229500010",
+      "title": "J'irai où tu iras (with Jean-Jacques Goldman)",
+      "artists": [
+        "Céline Dion",
+        "Jean-Jacques Goldman"
+      ],
+      "album": "D'eux - Édition 15ème Anniversaire",
+      "duration_ms": 207040,
+      "playlist_source": "",
+      "source_rank": 3,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27394aed748a59358927f3fb269",
+      "popularity": 62,
+      "explicit": false,
+      "added_at": "2026-02-20T18:54:48Z"
+    },
+    {
+      "track_uri": "spotify:track:3R4rbnUNQKpKo588EFOqTl",
+      "isrc": "FRZ167601810",
+      "title": "Cette année-là",
+      "artists": [
+        "Claude François"
+      ],
+      "album": "Le vagabond",
+      "duration_ms": 192506,
+      "playlist_source": "",
+      "source_rank": 4,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27367080c9e1363bf31215cd8d3",
+      "popularity": 54,
+      "explicit": false,
+      "added_at": "2026-02-20T18:55:08Z"
+    },
+    {
+      "track_uri": "spotify:track:0Wr98MVkENZXddiLB3bPb0",
+      "isrc": "FR5E79700050",
+      "title": "J't'emmène au vent",
+      "artists": [
+        "Louise Attaque"
+      ],
+      "album": "Louise Attaque",
+      "duration_ms": 184173,
+      "playlist_source": "",
+      "source_rank": 5,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2730197f123ed91c8f333920ff1",
+      "popularity": 67,
+      "explicit": false,
+      "added_at": "2026-02-20T18:55:44Z"
+    },
+    {
+      "track_uri": "spotify:track:0Wh6e5EkmQseBGVeJqzC9X",
+      "isrc": "FRZ088200250",
+      "title": "Quand la musique est bonne",
+      "artists": [
+        "Jean-Jacques Goldman"
+      ],
+      "album": "Quand la musique est bonne",
+      "duration_ms": 232440,
+      "playlist_source": "",
+      "source_rank": 6,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2736b2847cc0ee2671d82426eac",
+      "popularity": 60,
+      "explicit": false,
+      "added_at": "2026-02-20T18:59:28Z"
+    },
+    {
+      "track_uri": "spotify:track:4g0kyRLFKBYFxDF1vCxj8v",
+      "isrc": "FR7U61000024",
+      "title": "Wati by Night",
+      "artists": [
+        "Sexion d'Assaut"
+      ],
+      "album": "L'école des points vitaux",
+      "duration_ms": 248853,
+      "playlist_source": "",
+      "source_rank": 7,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27399d53d8504478066f858f544",
+      "popularity": 68,
+      "explicit": false,
+      "added_at": "2026-02-20T18:59:35Z"
+    },
+    {
+      "track_uri": "spotify:track:2ne2QYNb5DjByvKPOtzQaM",
+      "isrc": "FR6F30931720",
+      "title": "Les démons de minuit",
+      "artists": [
+        "Images"
+      ],
+      "album": "Les démons de minuit",
+      "duration_ms": 231410,
+      "playlist_source": "",
+      "source_rank": 8,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273ed377a637c615832e4c29c8b",
+      "popularity": 56,
+      "explicit": false,
+      "added_at": "2026-02-20T19:00:25Z"
+    },
+    {
+      "track_uri": "spotify:track:2a7Sqh8bpbabVWlY2jRET9",
+      "isrc": "FRZ111400704",
+      "title": "Cosmo",
+      "artists": [
+        "Soprano"
+      ],
+      "album": "Cosmopolitanie (Deluxe Edition)",
+      "duration_ms": 183906,
+      "playlist_source": "",
+      "source_rank": 9,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27320224ac0714054cd2ca38388",
+      "popularity": 60,
+      "explicit": false,
+      "added_at": "2026-02-20T19:00:37Z"
+    },
+    {
+      "track_uri": "spotify:track:5TpIQ1tVlPnm4SHObswUU6",
+      "isrc": "FR2MP8100030",
+      "title": "Chacun fait (c'qui lui plait)",
+      "artists": [
+        "Chagrin D'amour"
+      ],
+      "album": "Chacun fait (C'qui lui plait)",
+      "duration_ms": 249280,
+      "playlist_source": "",
+      "source_rank": 10,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273fa9137141ff7fe5fe30dc72d",
+      "popularity": 56,
+      "explicit": false,
+      "added_at": "2026-02-20T19:00:52Z"
+    },
+    {
+      "track_uri": "spotify:track:26CWyxnjmUf6n4GKX1QVuw",
+      "isrc": "FRZ068401750",
+      "title": "Les sunlights des tropiques",
+      "artists": [
+        "Gilbert Montagné"
+      ],
+      "album": "Liberté",
+      "duration_ms": 237466,
+      "playlist_source": "",
+      "source_rank": 11,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27373bff44ca801066e98eba059",
+      "popularity": 58,
+      "explicit": false,
+      "added_at": "2026-02-20T19:01:48Z"
+    },
+    {
+      "track_uri": "spotify:track:0CJ31BEjjl1tPIj0CKi9kH",
+      "isrc": "FR7U61400704",
+      "title": "Sapés comme jamais (feat. Niska) - Pilule bleue",
+      "artists": [
+        "GIMS",
+        "Niska"
+      ],
+      "album": "Mon coeur avait raison",
+      "duration_ms": 206786,
+      "playlist_source": "",
+      "source_rank": 12,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273e524693aba8849958b1f7e39",
+      "popularity": 66,
+      "explicit": false,
+      "added_at": "2026-02-20T19:03:08Z"
+    },
+    {
+      "track_uri": "spotify:track:6QgjcU0zLnzq5OrUoSZ3OK",
+      "isrc": "USAT21700437",
+      "title": "Feel It Still",
+      "artists": [
+        "Portugal. The Man"
+      ],
+      "album": "Woodstock",
+      "duration_ms": 163253,
+      "playlist_source": "",
+      "source_rank": 13,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273af52c228c9619ff6298b08cd",
+      "popularity": 82,
+      "explicit": false,
+      "added_at": "2026-02-20T19:03:29Z"
+    },
+    {
+      "track_uri": "spotify:track:79KIMUAkOLIREcEy859KSh",
+      "isrc": "USSM17800253",
+      "title": "September",
+      "artists": [
+        "Earth\\",
+        "Wind & Fire"
+      ],
+      "album": "The Essential",
+      "duration_ms": 216293,
+      "playlist_source": "",
+      "source_rank": 14,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273851fdeaa446c5928f6d1f05d",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T19:03:53Z"
+    },
+    {
+      "track_uri": "spotify:track:5ohqZJp2b7HRQ6SWmxnXzU",
+      "isrc": "QM7281760440",
+      "title": "1er Gaou",
+      "artists": [
+        "Magic System"
+      ],
+      "album": "1er Gaou",
+      "duration_ms": 295146,
+      "playlist_source": "",
+      "source_rank": 15,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273a160f05985ca8665357bf71c",
+      "popularity": 62,
+      "explicit": false,
+      "added_at": "2026-02-20T19:04:03Z"
+    },
+    {
+      "track_uri": "spotify:track:2a1o6ZejUi8U3wzzOtCOYw",
+      "isrc": "USUM71020778",
+      "title": "Danza Kuduro",
+      "artists": [
+        "Don Omar",
+        "Lucenzo"
+      ],
+      "album": "Meet The Orphans",
+      "duration_ms": 198773,
+      "playlist_source": "",
+      "source_rank": 16,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2734640a26eb27649006be29a94",
+      "popularity": 84,
+      "explicit": false,
+      "added_at": "2026-02-20T19:05:06Z"
+    },
+    {
+      "track_uri": "spotify:track:4Ap8mBgPL2KLjJ9Msyr809",
+      "isrc": "FR22F1300240",
+      "title": "Li Tourner - Radio Edit",
+      "artists": [
+        "DJ Assad",
+        "Alain Ramanisum & Willy William"
+      ],
+      "album": "Li Tourner 2013 (Radio Edit)",
+      "duration_ms": 218391,
+      "playlist_source": "",
+      "source_rank": 17,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273cbaee07cc1edffff1b02fec1",
+      "popularity": 51,
+      "explicit": false,
+      "added_at": "2026-02-20T19:05:19Z"
+    },
+    {
+      "track_uri": "spotify:track:0cAuqPI1R8RlFsXXWWO039",
+      "isrc": "FR9W11610792",
+      "title": "Don't You Know - Radio Edit",
+      "artists": [
+        "Kungs",
+        "Jamie N Commons"
+      ],
+      "album": "Layers",
+      "duration_ms": 184986,
+      "playlist_source": "",
+      "source_rank": 18,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273f504cc56f3bd99bc61929272",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T19:06:58Z"
+    },
+    {
+      "track_uri": "spotify:track:0ErrsvDylBWZeAUYbqLllv",
+      "isrc": "USMO18500543",
+      "title": "Part-Time Lover",
+      "artists": [
+        "Stevie Wonder"
+      ],
+      "album": "In Square Circle",
+      "duration_ms": 252560,
+      "playlist_source": "",
+      "source_rank": 19,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27320d7b5c90865bf7465180896",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T19:08:31Z"
+    },
+    {
+      "track_uri": "spotify:track:7jxT6NAn3S2IBKomM3Tow2",
+      "isrc": "ITA179700143",
+      "title": "Freed From Desire",
+      "artists": [
+        "Gala"
+      ],
+      "album": "Diy Loves 90'S Vol. 1",
+      "duration_ms": 213305,
+      "playlist_source": "",
+      "source_rank": 20,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273aecd0f62152ae4513fa72024",
+      "popularity": 0,
+      "explicit": true,
+      "added_at": "2026-02-20T19:08:40Z"
+    },
+    {
+      "track_uri": "spotify:track:2Zl4566w3vVGabd8IieJbL",
+      "isrc": "USUS11600173",
+      "title": "Bailar",
+      "artists": [
+        "Deorro",
+        "Elvis Crespo"
+      ],
+      "album": "Bailar",
+      "duration_ms": 160164,
+      "playlist_source": "",
+      "source_rank": 21,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273d5454fe0d44f1a0eed5f63d8",
+      "popularity": 53,
+      "explicit": false,
+      "added_at": "2026-02-20T19:09:13Z"
+    },
+    {
+      "track_uri": "spotify:track:799NlfKuYQ1X3IZ6D6jO5C",
+      "isrc": "DEG129700451",
+      "title": "Samba De Janeiro - Radio Edit",
+      "artists": [
+        "Bellini"
+      ],
+      "album": "Samba De Janeiro (The Original & The Original Remixes)",
+      "duration_ms": 168447,
+      "playlist_source": "",
+      "source_rank": 22,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273ea49d065b6e501953c6b0b43",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T19:10:04Z"
+    },
+    {
+      "track_uri": "spotify:track:3WMbD1OyfKuwWDWMNbPQ4g",
+      "isrc": "DEC737600002",
+      "title": "Daddy Cool",
+      "artists": [
+        "Boney M."
+      ],
+      "album": "Take The Heat Off Me",
+      "duration_ms": 208600,
+      "playlist_source": "",
+      "source_rank": 23,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273dafd1cd6e9537ec8463ea691",
+      "popularity": 76,
+      "explicit": false,
+      "added_at": "2026-02-20T19:10:57Z"
+    },
+    {
+      "track_uri": "spotify:track:21laPESsH4dri1JmqKUQ6X",
+      "isrc": "FRZ111002478",
+      "title": "Ambiance à l'africaine",
+      "artists": [
+        "Magic System"
+      ],
+      "album": "Touté kalé",
+      "duration_ms": 183573,
+      "playlist_source": "",
+      "source_rank": 24,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273014e0aff333afc705e70ba39",
+      "popularity": 58,
+      "explicit": false,
+      "added_at": "2026-02-20T19:11:30Z"
+    },
+    {
+      "track_uri": "spotify:track:3XIEWK1V9n25PS9Vb6axj5",
+      "isrc": "FRX957900007",
+      "title": "Born to Be Alive - The Original",
+      "artists": [
+        "Patrick Hernandez"
+      ],
+      "album": "Born to Be Alive (The Original)",
+      "duration_ms": 188133,
+      "playlist_source": "",
+      "source_rank": 25,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273b2622bac004d3ef8fac1095b",
+      "popularity": 74,
+      "explicit": false,
+      "added_at": "2026-02-20T19:12:08Z"
+    },
+    {
+      "track_uri": "spotify:track:1mMYaXpT65iZDtvfRA9EkE",
+      "isrc": "USUMG0000175",
+      "title": "Fresh",
+      "artists": [
+        "Kool & The Gang"
+      ],
+      "album": "Emergency (Reissue)",
+      "duration_ms": 266560,
+      "playlist_source": "",
+      "source_rank": 26,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2730afe71cef9e2f4db5ebfcc82",
+      "popularity": 69,
+      "explicit": false,
+      "added_at": "2026-02-20T19:12:39Z"
+    },
+    {
+      "track_uri": "spotify:track:0ikz6tENMONtK6qGkOrU3c",
+      "isrc": "GBBBN0009712",
+      "title": "Wake Me Up Before You Go-Go",
+      "artists": [
+        "Wham!"
+      ],
+      "album": "Make It Big",
+      "duration_ms": 231333,
+      "playlist_source": "",
+      "source_rank": 27,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273a2fc41b0dd6ce4f0d16a4c46",
+      "popularity": 79,
+      "explicit": false,
+      "added_at": "2026-02-20T19:12:47Z"
+    },
+    {
+      "track_uri": "spotify:track:3Aimpqxpvmz7jhJlNnEd5c",
+      "isrc": "GBCMJ9905669",
+      "title": "Swing The Mood",
+      "artists": [
+        "Jive Bunny and the Mastermixers"
+      ],
+      "album": "Jive Bunny And The Mastermixers The Biggest Party On The Planet",
+      "duration_ms": 259573,
+      "playlist_source": "",
+      "source_rank": 28,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273ef5f2fdfe8678924e35acad4",
+      "popularity": 52,
+      "explicit": false,
+      "added_at": "2026-02-20T19:13:12Z"
+    },
+    {
+      "track_uri": "spotify:track:3pDhN3qB33AOPhQEkUCaWt",
+      "isrc": "USNPD1200128",
+      "title": "Limbo",
+      "artists": [
+        "Daddy Yankee"
+      ],
+      "album": "Prestige",
+      "duration_ms": 224693,
+      "playlist_source": "",
+      "source_rank": 29,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27329866617908a958f41917d76",
+      "popularity": 78,
+      "explicit": false,
+      "added_at": "2026-02-20T19:13:42Z"
+    },
+    {
+      "track_uri": "spotify:track:5b88tNINg4Q4nrRbrCXUmg",
+      "isrc": "USQ4E1300686",
+      "title": "Happy - From \"Despicable Me 2\"",
+      "artists": [
+        "Pharrell Williams"
+      ],
+      "album": "G I R L",
+      "duration_ms": 232720,
+      "playlist_source": "",
+      "source_rank": 30,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273d005b5fa12875efb624e8e12",
+      "popularity": 4,
+      "explicit": false,
+      "added_at": "2026-02-20T19:14:12Z"
+    },
+    {
+      "track_uri": "spotify:track:6ztstiyZL6FXzh4aG46ZPD",
+      "isrc": "USSM19922860",
+      "title": "Boogie Wonderland (with The Emotions)",
+      "artists": [
+        "Earth\\",
+        "Wind & Fire",
+        "The Emotions"
+      ],
+      "album": "I Am",
+      "duration_ms": 288408,
+      "playlist_source": "",
+      "source_rank": 31,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2738b2238ebc2b233ba73b8c4ca",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:14:29Z"
+    },
+    {
+      "track_uri": "spotify:track:6NSqiyQWIyZLouviktad9X",
+      "isrc": "CAU118201787",
+      "title": "Last Night a D.J. Saved My Life",
+      "artists": [
+        "Indeep"
+      ],
+      "album": "The Collection",
+      "duration_ms": 341426,
+      "playlist_source": "",
+      "source_rank": 32,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27374ff7584f39381e1e9e1639d",
+      "popularity": 54,
+      "explicit": false,
+      "added_at": "2026-02-20T19:14:40Z"
+    },
+    {
+      "track_uri": "spotify:track:4ZXxmmsp1Nd7ejbHs2BNBG",
+      "isrc": "USSM10000903",
+      "title": "Let's Groove",
+      "artists": [
+        "Earth\\",
+        "Wind & Fire"
+      ],
+      "album": "The Best Of Earth, Wind & Fire-Vol. II",
+      "duration_ms": 334866,
+      "playlist_source": "",
+      "source_rank": 33,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2738691d7d237ce9ce8cea16e52",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T19:14:55Z"
+    },
+    {
+      "track_uri": "spotify:track:2LZdFnXIXuky0S0Jhdl4Qz",
+      "isrc": "USPR37510016",
+      "title": "I Got You (I Feel Good)",
+      "artists": [
+        "James Brown",
+        "James Brown & The Famous Flames"
+      ],
+      "album": "The 50th Anniversary Collection",
+      "duration_ms": 166053,
+      "playlist_source": "",
+      "source_rank": 34,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273d76117186d0ad2b607e9fe3b",
+      "popularity": 54,
+      "explicit": false,
+      "added_at": "2026-02-20T19:15:15Z"
+    },
+    {
+      "track_uri": "spotify:track:6x4tKaOzfNJpEJHySoiJcs",
+      "isrc": "DEH259900010",
+      "title": "Mambo No. 5 (a Little Bit of...)",
+      "artists": [
+        "Lou Bega"
+      ],
+      "album": "A Little Bit of Mambo",
+      "duration_ms": 220293,
+      "playlist_source": "",
+      "source_rank": 35,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273cf505191afa6a1978418fdf8",
+      "popularity": 77,
+      "explicit": false,
+      "added_at": "2026-02-20T19:15:46Z"
+    },
+    {
+      "track_uri": "spotify:track:08K12T6phkq1dlIdrZCdmm",
+      "isrc": "DEUM71806487",
+      "title": "Live Is Life - Remastered 2019",
+      "artists": [
+        "DJ Ötzi",
+        "Hermes House Band"
+      ],
+      "album": "20 Jahre DJ Ötzi - Party ohne Ende",
+      "duration_ms": 210760,
+      "playlist_source": "",
+      "source_rank": 36,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273b882d8987f8e0564bdcb2789",
+      "popularity": 42,
+      "explicit": false,
+      "added_at": "2026-02-20T19:17:05Z"
+    },
+    {
+      "track_uri": "spotify:track:3lwNHGO5yJLNpHsMlvL9IF",
+      "isrc": "GBAAP0000547",
+      "title": "You Make Me Feel (Mighty Real)",
+      "artists": [
+        "Jimmy Somerville"
+      ],
+      "album": "The Very Best Of Jimmy Somerville, Bronski Beat & The Communards",
+      "duration_ms": 235573,
+      "playlist_source": "",
+      "source_rank": 37,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273000541924b813d95134ca143",
+      "popularity": 48,
+      "explicit": false,
+      "added_at": "2026-02-20T19:17:33Z"
+    },
+    {
+      "track_uri": "spotify:track:6mB2CTqOIiF18RFSGBJM4X",
+      "isrc": "FR58F8400270",
+      "title": "Le bal masqué",
+      "artists": [
+        "La Compagnie Créole"
+      ],
+      "album": "Best Of: C'est bon pour le moral !",
+      "duration_ms": 309453,
+      "playlist_source": "",
+      "source_rank": 38,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2733984e035d273705dcfc8e3c8",
+      "popularity": 42,
+      "explicit": false,
+      "added_at": "2026-02-20T19:17:47Z"
+    },
+    {
+      "track_uri": "spotify:track:3esflP3HKe7GhLu08djL6C",
+      "isrc": "FR9W11205141",
+      "title": "Bamboleo (feat. Lucenzo)",
+      "artists": [
+        "Chico & The Gypsies",
+        "Lucenzo"
+      ],
+      "album": "Chico & The Gypsies... & Friends",
+      "duration_ms": 225146,
+      "playlist_source": "",
+      "source_rank": 39,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273d740df76838644161318d557",
+      "popularity": 22,
+      "explicit": false,
+      "added_at": "2026-02-20T19:17:56Z"
+    },
+    {
+      "track_uri": "spotify:track:71yCMlsD6qbD7NmNUEoVNR",
+      "isrc": "BEB017765001",
+      "title": "Ca plane pour moi",
+      "artists": [
+        "Plastic Bertrand"
+      ],
+      "album": "Plastic Bertrand",
+      "duration_ms": 182133,
+      "playlist_source": "",
+      "source_rank": 40,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273168b00b7ccd04a5cf38cd74e",
+      "popularity": 3,
+      "explicit": false,
+      "added_at": "2026-02-20T19:18:46Z"
+    },
+    {
+      "track_uri": "spotify:track:4Qcc2zA8DqpqpWg7aPSgaf",
+      "isrc": "FRQ550030001",
+      "title": "Last Night - Official Madison Song",
+      "artists": [
+        "Chris Anderson",
+        "DJ Robbie"
+      ],
+      "album": "Last Night (Best of Dance Music)",
+      "duration_ms": 206738,
+      "playlist_source": "",
+      "source_rank": 41,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2730a1b0156ade410a0ffb5621e",
+      "popularity": 50,
+      "explicit": false,
+      "added_at": "2026-02-20T19:19:32Z"
+    },
+    {
+      "track_uri": "spotify:track:2HHyqgKE4f1BOhJmMfkVF4",
+      "isrc": "BRXPX1100156",
+      "title": "Balada - Ao Vivo",
+      "artists": [
+        "Gusttavo Lima"
+      ],
+      "album": "Gusttavo Lima e Você (Ao Vivo)",
+      "duration_ms": 201840,
+      "playlist_source": "",
+      "source_rank": 42,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273d710874ac1f18d9e8f615d7c",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T19:19:48Z"
+    },
+    {
+      "track_uri": "spotify:track:3mRM4NM8iO7UBqrSigCQFH",
+      "isrc": "NLF057790034",
+      "title": "Stayin' Alive - From \"Saturday Night Fever\" Soundtrack",
+      "artists": [
+        "Bee Gees"
+      ],
+      "album": "Greatest",
+      "duration_ms": 285373,
+      "playlist_source": "",
+      "source_rank": 43,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27352038992fc6d7868f31d23b7",
+      "popularity": 81,
+      "explicit": false,
+      "added_at": "2026-02-20T19:20:08Z"
+    },
+    {
+      "track_uri": "spotify:track:5qiIxojpo8YTFgOOcDuOaB",
+      "isrc": "FR4E40500380",
+      "title": "Rock This Party (Everybody Dance Now)",
+      "artists": [
+        "Bob Sinclar",
+        "Cutee B.",
+        "DollarMan",
+        "Big Ali",
+        "Makedah"
+      ],
+      "album": "Rock This Party (Everybody Dance Now)",
+      "duration_ms": 245466,
+      "playlist_source": "",
+      "source_rank": 44,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273b455cd4374adeb19ebc22c84",
+      "popularity": 72,
+      "explicit": false,
+      "added_at": "2026-02-20T19:20:38Z"
+    },
+    {
+      "track_uri": "spotify:track:3FdHgoJbH3DXNtGLh56pFu",
+      "isrc": "USSM10026825",
+      "title": "Conga!",
+      "artists": [
+        "Miami Sound Machine"
+      ],
+      "album": "Primitive Love",
+      "duration_ms": 254000,
+      "playlist_source": "",
+      "source_rank": 45,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273b543da62e4ba434db59813d7",
+      "popularity": 67,
+      "explicit": false,
+      "added_at": "2026-02-20T19:20:43Z"
+    },
+    {
+      "track_uri": "spotify:track:1ot6jEe4w4hYnsOPjd3xKQ",
+      "isrc": "USRC18203285",
+      "title": "I'm So Excited",
+      "artists": [
+        "The Pointer Sisters"
+      ],
+      "album": "So Excited! (Expanded Edition)",
+      "duration_ms": 230640,
+      "playlist_source": "",
+      "source_rank": 46,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2734650ca0a8f88129d4667acc5",
+      "popularity": 73,
+      "explicit": false,
+      "added_at": "2026-02-20T19:20:53Z"
+    },
+    {
+      "track_uri": "spotify:track:3K7Q9PHUWPTaknlbFPThn2",
+      "isrc": "USPR38007190",
+      "title": "Celebration",
+      "artists": [
+        "Kool & The Gang"
+      ],
+      "album": "Celebrate!",
+      "duration_ms": 298866,
+      "playlist_source": "",
+      "source_rank": 47,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273887b7c596249f628db6c6473",
+      "popularity": 72,
+      "explicit": false,
+      "added_at": "2026-02-20T19:21:05Z"
+    },
+    {
+      "track_uri": "spotify:track:2zMJN9JvDlvGP4jB03l1Bz",
+      "isrc": "USPR37907202",
+      "title": "Hot Stuff",
+      "artists": [
+        "Donna Summer"
+      ],
+      "album": "Bad Girls",
+      "duration_ms": 314760,
+      "playlist_source": "",
+      "source_rank": 48,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2730c3a44d76807bef665eacfa3",
+      "popularity": 70,
+      "explicit": false,
+      "added_at": "2026-02-20T19:21:14Z"
+    },
+    {
+      "track_uri": "spotify:track:4UDmDIqJIbrW0hMBQMFOsM",
+      "isrc": "GBA077700130",
+      "title": "Stayin' Alive",
+      "artists": [
+        "Bee Gees"
+      ],
+      "album": "Staying Alive (Original Motion Picture Soundtrack)",
+      "duration_ms": 92866,
+      "playlist_source": "",
+      "source_rank": 49,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27355fb38fda5321a8923911ff9",
+      "popularity": 72,
+      "explicit": false,
+      "added_at": "2026-02-20T19:21:23Z"
+    },
+    {
+      "track_uri": "spotify:track:2GYHyAoLWpkxLVa4oYTVko",
+      "isrc": "FRUM70902424",
+      "title": "Alors on danse - Radio Edit",
+      "artists": [
+        "Stromae"
+      ],
+      "album": "Cheese",
+      "duration_ms": 206066,
+      "playlist_source": "",
+      "source_rank": 50,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273ae373174b14e3eac81554402",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:21:32Z"
+    },
+    {
+      "track_uri": "spotify:track:0uMMLry3hzWGn3q3loqMkm",
+      "isrc": "USRH10802794",
+      "title": "La Bamba",
+      "artists": [
+        "Los Lobos"
+      ],
+      "album": "La Bamba / Charlena",
+      "duration_ms": 174186,
+      "playlist_source": "",
+      "source_rank": 51,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273c208d60c83e8611195875e13",
+      "popularity": 69,
+      "explicit": false,
+      "added_at": "2026-02-20T19:21:36Z"
+    },
+    {
+      "track_uri": "spotify:track:0OTO8ZF2YqFQVw9hnZylTd",
+      "isrc": "DEA410500401",
+      "title": "What Is Love - 7\" Mix",
+      "artists": [
+        "Haddaway"
+      ],
+      "album": "The Album",
+      "duration_ms": 270373,
+      "playlist_source": "",
+      "source_rank": 52,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273efb3fd949c71bc9b5e7b31dc",
+      "popularity": 83,
+      "explicit": false,
+      "added_at": "2026-02-20T19:21:44Z"
+    },
+    {
+      "track_uri": "spotify:track:2IvetNzSZMH5gwjInoyr18",
+      "isrc": "USSM18200382",
+      "title": "It's Raining Men",
+      "artists": [
+        "The Weather Girls"
+      ],
+      "album": "Success",
+      "duration_ms": 325426,
+      "playlist_source": "",
+      "source_rank": 53,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273ce5da542e3aec8325e844311",
+      "popularity": 65,
+      "explicit": false,
+      "added_at": "2026-02-20T19:21:54Z"
+    },
+    {
+      "track_uri": "spotify:track:3vkQ5DAB1qQMYO4Mr9zJN6",
+      "isrc": "SEAYD7901120",
+      "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+      "artists": [
+        "ABBA"
+      ],
+      "album": "Voulez-Vous",
+      "duration_ms": 292613,
+      "playlist_source": "",
+      "source_rank": 54,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273aa22899360d8ba6704732dec",
+      "popularity": 82,
+      "explicit": false,
+      "added_at": "2026-02-20T19:22:22Z"
+    },
+    {
+      "track_uri": "spotify:track:1B75hgRqe7A4fwee3g3Wmu",
+      "isrc": "USCA29000294",
+      "title": "U Can't Touch This",
+      "artists": [
+        "MC Hammer"
+      ],
+      "album": "Please Hammer Don't Hurt 'Em",
+      "duration_ms": 257359,
+      "playlist_source": "",
+      "source_rank": 55,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273f5e5babccf665ef8c912b190",
+      "popularity": 74,
+      "explicit": false,
+      "added_at": "2026-02-20T19:22:34Z"
+    },
+    {
+      "track_uri": "spotify:track:3pf96IFggfQuT6Gafqx2rt",
+      "isrc": "DED168000002",
+      "title": "Sunny",
+      "artists": [
+        "Boney M."
+      ],
+      "album": "Take The Heat Off Me",
+      "duration_ms": 242240,
+      "playlist_source": "",
+      "source_rank": 56,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273dafd1cd6e9537ec8463ea691",
+      "popularity": 71,
+      "explicit": false,
+      "added_at": "2026-02-20T19:22:42Z"
+    },
+    {
+      "track_uri": "spotify:track:6kQz6t5z1FK4uohPh8Kd73",
+      "isrc": "USSM19900597",
+      "title": "Let's Get Loud",
+      "artists": [
+        "Jennifer Lopez"
+      ],
+      "album": "On The 6",
+      "duration_ms": 238226,
+      "playlist_source": "",
+      "source_rank": 57,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2739f8872d948b2f5ec7b7c830b",
+      "popularity": 71,
+      "explicit": false,
+      "added_at": "2026-02-20T19:22:53Z"
+    },
+    {
+      "track_uri": "spotify:track:21qnJAMtzC6S5SESuqQLEK",
+      "isrc": "BED018901375",
+      "title": "Pump Up The Jam",
+      "artists": [
+        "Technotronic"
+      ],
+      "album": "Pump Up The Jam",
+      "duration_ms": 320306,
+      "playlist_source": "",
+      "source_rank": 58,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27391f442ef24b8410ec1e68003",
+      "popularity": 73,
+      "explicit": false,
+      "added_at": "2026-02-20T19:23:06Z"
+    },
+    {
+      "track_uri": "spotify:track:3850dYVgOFIXJh5U4BFEWH",
+      "isrc": "USWB10504319",
+      "title": "Hung Up",
+      "artists": [
+        "Madonna"
+      ],
+      "album": "Confessions on a Dance Floor",
+      "duration_ms": 337733,
+      "playlist_source": "",
+      "source_rank": 59,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273aaa9d84415623c1e790cd07b",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:23:23Z"
+    },
+    {
+      "track_uri": "spotify:track:2wSAWEYUHkt92X4SBAPqZE",
+      "isrc": "GBAAA0201011",
+      "title": "Karma Chameleon - Remastered 2002",
+      "artists": [
+        "Culture Club"
+      ],
+      "album": "Colour By Numbers (Remastered / Expanded Edition)",
+      "duration_ms": 252773,
+      "playlist_source": "",
+      "source_rank": 60,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273c7d7cdad0c2ffa5620129ee8",
+      "popularity": 76,
+      "explicit": false,
+      "added_at": "2026-02-20T19:23:31Z"
+    },
+    {
+      "track_uri": "spotify:track:7K8QsHbmUpSX37oOCL4e2g",
+      "isrc": "GBAJE7400014",
+      "title": "Kung Fu Fighting",
+      "artists": [
+        "Carl Douglas"
+      ],
+      "album": "Kung Fu Fighter",
+      "duration_ms": 197935,
+      "playlist_source": "",
+      "source_rank": 61,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273131815c9e03c070a5a953a43",
+      "popularity": 69,
+      "explicit": false,
+      "added_at": "2026-02-20T19:23:37Z"
+    },
+    {
+      "track_uri": "spotify:track:4y1LsJpmMti1PfRQV9AWWe",
+      "isrc": "USSM18300548",
+      "title": "Girls Just Want to Have Fun",
+      "artists": [
+        "Cyndi Lauper"
+      ],
+      "album": "She's So Unusual",
+      "duration_ms": 238120,
+      "playlist_source": "",
+      "source_rank": 62,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273ce023ce7dfdd5199bcdfd5a1",
+      "popularity": 82,
+      "explicit": false,
+      "added_at": "2026-02-20T19:24:17Z"
+    },
+    {
+      "track_uri": "spotify:track:4hfIVhq0F0zFUcrbecsYmo",
+      "isrc": "USIR10400364",
+      "title": "Let's Get It Started - Spike Mix",
+      "artists": [
+        "Black Eyed Peas"
+      ],
+      "album": "Elephunk",
+      "duration_ms": 217733,
+      "playlist_source": "",
+      "source_rank": 63,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2735db09bde92cc685403d7068f",
+      "popularity": 76,
+      "explicit": false,
+      "added_at": "2026-02-20T19:24:56Z"
+    },
+    {
+      "track_uri": "spotify:track:2WQ09wqQBIOor7Q0VpIDBK",
+      "isrc": "USUM70967623",
+      "title": "Rock That Body",
+      "artists": [
+        "Black Eyed Peas"
+      ],
+      "album": "THE E.N.D. (THE ENERGY NEVER DIES) [Deluxe Version]",
+      "duration_ms": 268840,
+      "playlist_source": "",
+      "source_rank": 64,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2730bd44f5ff9ecc99f7770acc5",
+      "popularity": 79,
+      "explicit": false,
+      "added_at": "2026-02-20T19:26:22Z"
+    },
+    {
+      "track_uri": "spotify:track:46eu3SBuFCXWsPT39Yg3tJ",
+      "isrc": "USSM17900816",
+      "title": "Don't Stop 'Til You Get Enough",
+      "artists": [
+        "Michael Jackson"
+      ],
+      "album": "Off the Wall",
+      "duration_ms": 364441,
+      "playlist_source": "",
+      "source_rank": 65,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27344e53f6377a1e99e13779af9",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:26:53Z"
+    },
+    {
+      "track_uri": "spotify:track:17OqI90oTFZ3J8PVu6j07V",
+      "isrc": "SEAYD7901020",
+      "title": "Voulez-Vous",
+      "artists": [
+        "ABBA"
+      ],
+      "album": "Voulez-Vous",
+      "duration_ms": 309173,
+      "playlist_source": "",
+      "source_rank": 66,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273aa22899360d8ba6704732dec",
+      "popularity": 73,
+      "explicit": false,
+      "added_at": "2026-02-20T19:27:10Z"
+    },
+    {
+      "track_uri": "spotify:track:2XVQdI3m0giGxNrwUhV3yP",
+      "isrc": "USIR20300047",
+      "title": "Funkytown",
+      "artists": [
+        "Lipps Inc."
+      ],
+      "album": "Mouth To Mouth",
+      "duration_ms": 470346,
+      "playlist_source": "",
+      "source_rank": 67,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273a5296d028b3e255aec56fc3c",
+      "popularity": 65,
+      "explicit": false,
+      "added_at": "2026-02-20T19:27:53Z"
+    },
+    {
+      "track_uri": "spotify:track:4GewRLEiI4BDTQsoH8BRVV",
+      "isrc": "ITT019810102",
+      "title": "Blue (Da Ba Dee) - Gabry Ponte Ice Pop Radio",
+      "artists": [
+        "Eiffel 65",
+        "Gabry Ponte"
+      ],
+      "album": "Europop",
+      "duration_ms": 283747,
+      "playlist_source": "",
+      "source_rank": 68,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27363d5a6f7b79c5b7d75d2ace9",
+      "popularity": 75,
+      "explicit": false,
+      "added_at": "2026-02-20T19:27:59Z"
+    },
+    {
+      "track_uri": "spotify:track:1jDJFeK9x3OZboIAHsY9k2",
+      "isrc": "GBALX8300190",
+      "title": "I'm Still Standing",
+      "artists": [
+        "Elton John"
+      ],
+      "album": "Too Low For Zero",
+      "duration_ms": 183440,
+      "playlist_source": "",
+      "source_rank": 69,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273eb11e2abccdca41f39ad3b89",
+      "popularity": 84,
+      "explicit": false,
+      "added_at": "2026-02-20T19:28:05Z"
+    },
+    {
+      "track_uri": "spotify:track:7rIovIsXE6kMn629b7kDig",
+      "isrc": "USUR10200634",
+      "title": "I Will Survive",
+      "artists": [
+        "Gloria Gaynor"
+      ],
+      "album": "Love Tracks",
+      "duration_ms": 296106,
+      "playlist_source": "",
+      "source_rank": 70,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2732a1049b6d0d2b4c3c0abe7a8",
+      "popularity": 76,
+      "explicit": false,
+      "added_at": "2026-02-20T19:28:19Z"
+    },
+    {
+      "track_uri": "spotify:track:2xiOdusRnZezQok1RgLNeS",
+      "isrc": "NLF057690020",
+      "title": "You Should Be Dancing",
+      "artists": [
+        "Bee Gees"
+      ],
+      "album": "Children Of The World",
+      "duration_ms": 256493,
+      "playlist_source": "",
+      "source_rank": 71,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27345b4e9481e0846c16553a048",
+      "popularity": 72,
+      "explicit": false,
+      "added_at": "2026-02-20T19:28:29Z"
+    },
+    {
+      "track_uri": "spotify:track:1di1BEgJYzPvXUuinsYJGP",
+      "isrc": "USJI19710083",
+      "title": "Everybody (Backstreet's Back) - Radio Edit",
+      "artists": [
+        "Backstreet Boys"
+      ],
+      "album": "Backstreet's Back",
+      "duration_ms": 225360,
+      "playlist_source": "",
+      "source_rank": 72,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273530cec85d4543693bd726167",
+      "popularity": 79,
+      "explicit": false,
+      "added_at": "2026-02-20T19:29:06Z"
+    },
+    {
+      "track_uri": "spotify:track:2374M0fQpWi3dLnB54qaLX",
+      "isrc": "USSM19801941",
+      "title": "Africa",
+      "artists": [
+        "TOTO"
+      ],
+      "album": "Toto IV",
+      "duration_ms": 295282,
+      "playlist_source": "",
+      "source_rank": 73,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273ebd6d20c0082524244ef83df",
+      "popularity": 88,
+      "explicit": false,
+      "added_at": "2026-02-20T19:29:23Z"
+    },
+    {
+      "track_uri": "spotify:track:40A4eR3xf3ybS0GTemQZSd",
+      "isrc": "GBBBM8502013",
+      "title": "You Spin Me Round (Like a Record)",
+      "artists": [
+        "Dead Or Alive"
+      ],
+      "album": "Youthquake",
+      "duration_ms": 199666,
+      "playlist_source": "",
+      "source_rank": 74,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273b39339fadc12f9076c00b9b5",
+      "popularity": 70,
+      "explicit": false,
+      "added_at": "2026-02-20T19:29:46Z"
+    },
+    {
+      "track_uri": "spotify:track:2goLsvvODILDzeeiT4dAoR",
+      "isrc": "GBAHT9803002",
+      "title": "Believe",
+      "artists": [
+        "Cher"
+      ],
+      "album": "Believe",
+      "duration_ms": 239026,
+      "playlist_source": "",
+      "source_rank": 75,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27306ce0d1f846c525e847d60e7",
+      "popularity": 81,
+      "explicit": false,
+      "added_at": "2026-02-20T19:30:15Z"
+    },
+    {
+      "track_uri": "spotify:track:5KgbyD2lQQlIupAaPjgiXg",
+      "isrc": "NLF057790035",
+      "title": "Night Fever - From \"Saturday Night Fever\" Soundtrack",
+      "artists": [
+        "Bee Gees"
+      ],
+      "album": "Greatest",
+      "duration_ms": 212253,
+      "playlist_source": "",
+      "source_rank": 76,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27352038992fc6d7868f31d23b7",
+      "popularity": 76,
+      "explicit": false,
+      "added_at": "2026-02-20T19:30:28Z"
+    },
+    {
+      "track_uri": "spotify:track:3E7ZwUMJFqpsDOJzEkBrQ7",
+      "isrc": "GBAYE0100913",
+      "title": "Can't Get You out of My Head",
+      "artists": [
+        "Kylie Minogue"
+      ],
+      "album": "Fever",
+      "duration_ms": 230640,
+      "playlist_source": "",
+      "source_rank": 77,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2735d6121285c42ea4535e59048",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:30:42Z"
+    },
+    {
+      "track_uri": "spotify:track:76HKOVWqsEg26SECtmw7Rz",
+      "isrc": "USSM11204981",
+      "title": "The Way You Make Me Feel - 2012 Remaster",
+      "artists": [
+        "Michael Jackson"
+      ],
+      "album": "Bad (Remastered)",
+      "duration_ms": 298121,
+      "playlist_source": "",
+      "source_rank": 78,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2732e0cd1330748a5b7764dd562",
+      "popularity": 79,
+      "explicit": false,
+      "added_at": "2026-02-20T19:30:47Z"
+    },
+    {
+      "track_uri": "spotify:track:4euAGZTszWPrriggYK0HG9",
+      "isrc": "SEAYD8001090",
+      "title": "Lay All Your Love On Me",
+      "artists": [
+        "ABBA"
+      ],
+      "album": "Super Trouper",
+      "duration_ms": 274466,
+      "playlist_source": "",
+      "source_rank": 79,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2734d08fc99eff4ed52dfce91fa",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:30:58Z"
+    },
+    {
+      "track_uri": "spotify:track:7EsjkelQuoUlJXEw7SeVV4",
+      "isrc": "USSM19000733",
+      "title": "Black or White",
+      "artists": [
+        "Michael Jackson"
+      ],
+      "album": "Dangerous",
+      "duration_ms": 256017,
+      "playlist_source": "",
+      "source_rank": 80,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273bf4cf0f48b94d0c8297b751a",
+      "popularity": 74,
+      "explicit": false,
+      "added_at": "2026-02-20T19:32:04Z"
+    },
+    {
+      "track_uri": "spotify:track:2v7ywbUzCgcVohHaKUcacV",
+      "isrc": "USWB10002775",
+      "title": "Like a Prayer",
+      "artists": [
+        "Madonna"
+      ],
+      "album": "Like a Prayer",
+      "duration_ms": 340866,
+      "playlist_source": "",
+      "source_rank": 81,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273744ce5f9db16330eb4027f26",
+      "popularity": 75,
+      "explicit": false,
+      "added_at": "2026-02-20T19:32:11Z"
+    },
+    {
+      "track_uri": "spotify:track:2LlQb7Uoj1kKyGhlkBf9aC",
+      "isrc": "USSM19902989",
+      "title": "Thriller",
+      "artists": [
+        "Michael Jackson"
+      ],
+      "album": "Thriller",
+      "duration_ms": 358807,
+      "playlist_source": "",
+      "source_rank": 82,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27332a7d87248d1b75463483df5",
+      "popularity": 74,
+      "explicit": false,
+      "added_at": "2026-02-20T19:32:23Z"
+    },
+    {
+      "track_uri": "spotify:track:36rXHqN7D1ETFhyKXXKs4w",
+      "isrc": "USSM19000533",
+      "title": "Gonna Make You Sweat (Everybody Dance Now) (feat. Freedom Williams)",
+      "artists": [
+        "C & C Music Factory",
+        "Freedom Williams"
+      ],
+      "album": "Gonna Make You Sweat",
+      "duration_ms": 243693,
+      "playlist_source": "",
+      "source_rank": 83,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273e6942d692203807dcadd8be5",
+      "popularity": 64,
+      "explicit": false,
+      "added_at": "2026-02-20T19:32:28Z"
+    },
+    {
+      "track_uri": "spotify:track:2YiCMmONQcoMPX2bV1LxE0",
+      "isrc": "GBF088590110",
+      "title": "Everybody Wants To Rule The World",
+      "artists": [
+        "Tears For Fears"
+      ],
+      "album": "Songs From The Big Chair",
+      "duration_ms": 251480,
+      "playlist_source": "",
+      "source_rank": 84,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2735e12c35cb4c848a927ef4b69",
+      "popularity": 67,
+      "explicit": false,
+      "added_at": "2026-02-20T19:32:55Z"
+    },
+    {
+      "track_uri": "spotify:track:5T7ywazdGIydr6JCW6t02j",
+      "isrc": "USSM11204989",
+      "title": "Smooth Criminal - 2012 Remaster",
+      "artists": [
+        "Michael Jackson"
+      ],
+      "album": "Bad (Remastered)",
+      "duration_ms": 257766,
+      "playlist_source": "",
+      "source_rank": 85,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2732e0cd1330748a5b7764dd562",
+      "popularity": 79,
+      "explicit": false,
+      "added_at": "2026-02-20T19:33:21Z"
+    },
+    {
+      "track_uri": "spotify:track:7HW5WIw7ZgZORCzUxv5gW5",
+      "isrc": "GBALX7600007",
+      "title": "Don't Go Breaking My Heart",
+      "artists": [
+        "Elton John",
+        "Kiki Dee"
+      ],
+      "album": "Rock Of The Westies",
+      "duration_ms": 275440,
+      "playlist_source": "",
+      "source_rank": 86,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27342a15a4fe15a8a88ab728d5b",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:34:04Z"
+    },
+    {
+      "track_uri": "spotify:track:3BovdzfaX4jb5KFQwoPfAw",
+      "isrc": "USSM19902990",
+      "title": "Beat It",
+      "artists": [
+        "Michael Jackson"
+      ],
+      "album": "Thriller",
+      "duration_ms": 258296,
+      "playlist_source": "",
+      "source_rank": 87,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27332a7d87248d1b75463483df5",
+      "popularity": 83,
+      "explicit": false,
+      "added_at": "2026-02-20T19:34:20Z"
+    },
+    {
+      "track_uri": "spotify:track:49X0LAl6faAusYq02PRAY6",
+      "isrc": "FR9W10100535",
+      "title": "Lady - Hear Me Tonight",
+      "artists": [
+        "Modjo"
+      ],
+      "album": "Modjo (Remastered)",
+      "duration_ms": 307153,
+      "playlist_source": "",
+      "source_rank": 88,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27354c5c304064df85d61253ac7",
+      "popularity": 83,
+      "explicit": false,
+      "added_at": "2026-02-20T19:34:26Z"
+    },
+    {
+      "track_uri": "spotify:track:2dCmGcEOQrMQhMMS8Vj7Ca",
+      "isrc": "USMO18100048",
+      "title": "Super Freak",
+      "artists": [
+        "Rick James"
+      ],
+      "album": "Street Songs (Deluxe Edition)",
+      "duration_ms": 205466,
+      "playlist_source": "",
+      "source_rank": 89,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27317f9e7e7784ed40b223e261c",
+      "popularity": 74,
+      "explicit": false,
+      "added_at": "2026-02-20T19:34:38Z"
+    },
+    {
+      "track_uri": "spotify:track:2ygMBIctKIAfbEBcT9065L",
+      "isrc": "USIR10500407",
+      "title": "Pump It",
+      "artists": [
+        "Black Eyed Peas"
+      ],
+      "album": "Monkey Business",
+      "duration_ms": 213066,
+      "playlist_source": "",
+      "source_rank": 90,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273c6710b4a52539506c30e5354",
+      "popularity": 82,
+      "explicit": true,
+      "added_at": "2026-02-20T19:35:20Z"
+    },
+    {
+      "track_uri": "spotify:track:7J1uxwnxfQLu4APicE5Rnj",
+      "isrc": "USSM19902991",
+      "title": "Billie Jean",
+      "artists": [
+        "Michael Jackson"
+      ],
+      "album": "Thriller",
+      "duration_ms": 293802,
+      "playlist_source": "",
+      "source_rank": 91,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27332a7d87248d1b75463483df5",
+      "popularity": 86,
+      "explicit": false,
+      "added_at": "2026-02-20T19:35:37Z"
+    },
+    {
+      "track_uri": "spotify:track:2PpruBYCo4H7WOBJ7Q2EwM",
+      "isrc": "USAR10300924",
+      "title": "Hey Ya!",
+      "artists": [
+        "Outkast"
+      ],
+      "album": "Speakerboxxx/The Love Below",
+      "duration_ms": 235213,
+      "playlist_source": "",
+      "source_rank": 92,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2736e88eb6508fd94cd1b745ce2",
+      "popularity": 84,
+      "explicit": true,
+      "added_at": "2026-02-20T19:35:43Z"
+    },
+    {
+      "track_uri": "spotify:track:0DiWol3AO6WpXZgp0goxAV",
+      "isrc": "GBDUW0000053",
+      "title": "One More Time",
+      "artists": [
+        "Daft Punk"
+      ],
+      "album": "Discovery",
+      "duration_ms": 320357,
+      "playlist_source": "",
+      "source_rank": 93,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2732c25dad9f8fd54652f7ba5df",
+      "popularity": 81,
+      "explicit": false,
+      "added_at": "2026-02-20T19:35:46Z"
+    },
+    {
+      "track_uri": "spotify:track:1mCsF9Tw4AkIZOjvZbZZdT",
+      "isrc": "USSM18300576",
+      "title": "Break My Stride",
+      "artists": [
+        "Matthew Wilder"
+      ],
+      "album": "I Don't Speak The Language",
+      "duration_ms": 184480,
+      "playlist_source": "",
+      "source_rank": 94,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2739824c6e084b02d24b2e22e94",
+      "popularity": 74,
+      "explicit": false,
+      "added_at": "2026-02-20T19:36:20Z"
+    },
+    {
+      "track_uri": "spotify:track:2gSNBigeWMVtY3QBIvPAEc",
+      "isrc": "USSM11204980",
+      "title": "Bad - 2012 Remaster",
+      "artists": [
+        "Michael Jackson"
+      ],
+      "album": "Bad (Remastered)",
+      "duration_ms": 247368,
+      "playlist_source": "",
+      "source_rank": 95,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2732e0cd1330748a5b7764dd562",
+      "popularity": 73,
+      "explicit": false,
+      "added_at": "2026-02-20T19:36:40Z"
+    },
+    {
+      "track_uri": "spotify:track:2Cdvbe2G4hZsnhNMKyGrie",
+      "isrc": "USBH18100118",
+      "title": "I Love Rock 'N Roll",
+      "artists": [
+        "Joan Jett & the Blackhearts"
+      ],
+      "album": "I Love Rock 'N' Roll (Expanded Edition)",
+      "duration_ms": 175173,
+      "playlist_source": "",
+      "source_rank": 96,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2733c73b2e0a6aa490736f19751",
+      "popularity": 78,
+      "explicit": false,
+      "added_at": "2026-02-20T19:37:07Z"
+    },
+    {
+      "track_uri": "spotify:track:7o7E1nrHWncYY7PY94gCiX",
+      "isrc": "GBAAN7900013",
+      "title": "Video Killed The Radio Star",
+      "artists": [
+        "The Buggles"
+      ],
+      "album": "The Age Of Plastic",
+      "duration_ms": 252773,
+      "playlist_source": "",
+      "source_rank": 97,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273983bb3e3f0c66b9b89a832fa",
+      "popularity": 72,
+      "explicit": false,
+      "added_at": "2026-02-20T19:37:58Z"
+    },
+    {
+      "track_uri": "spotify:track:2Foc5Q5nqNiosCNqttzHof",
+      "isrc": "USQX91300809",
+      "title": "Get Lucky (Radio Edit) [feat. Pharrell Williams and Nile Rodgers]",
+      "artists": [
+        "Daft Punk",
+        "Pharrell Williams",
+        "Nile Rodgers"
+      ],
+      "album": "Get Lucky (Radio Edit) [feat. Pharrell Williams and Nile Rodgers]",
+      "duration_ms": 247632,
+      "playlist_source": "",
+      "source_rank": 98,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27319a88dd5c7118e87d7b1619e",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:39:10Z"
+    },
+    {
+      "track_uri": "spotify:track:5dUMh0ugelpKfoFp3qChuK",
+      "isrc": "QZR8K2111005",
+      "title": "Hit the Road Jack",
+      "artists": [
+        "Ray Charles"
+      ],
+      "album": "True Genius",
+      "duration_ms": 119880,
+      "playlist_source": "",
+      "source_rank": 99,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2734448e36a9ef845b705d80a0d",
+      "popularity": 74,
+      "explicit": false,
+      "added_at": "2026-02-20T19:39:44Z"
+    },
+    {
+      "track_uri": "spotify:track:623rRTKwGmgjH6sjE9uWLh",
+      "isrc": "DKELA9610005",
+      "title": "Scatman (ski-ba-bop-ba-dop-bop)",
+      "artists": [
+        "Scatman John"
+      ],
+      "album": "Scatman's World",
+      "duration_ms": 215973,
+      "playlist_source": "",
+      "source_rank": 100,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273c7ed51b9dc1014285cae2ae2",
+      "popularity": 72,
+      "explicit": false,
+      "added_at": "2026-02-20T19:44:18Z"
+    },
+    {
+      "track_uri": "spotify:track:6b8Be6ljOzmkOmFslEb23P",
+      "isrc": "USAT21602944",
+      "title": "24K Magic",
+      "artists": [
+        "Bruno Mars"
+      ],
+      "album": "24K Magic",
+      "duration_ms": 225983,
+      "playlist_source": "",
+      "source_rank": 101,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273232711f7d66a1e19e89e28c5",
+      "popularity": 85,
+      "explicit": false,
+      "added_at": "2026-02-20T19:46:17Z"
+    },
+    {
+      "track_uri": "spotify:track:0ByMNEPAPpOR5H69DVrTNy",
+      "isrc": "USUM70734700",
+      "title": "Don't Stop The Music",
+      "artists": [
+        "Rihanna"
+      ],
+      "album": "Good Girl Gone Bad: Reloaded",
+      "duration_ms": 267080,
+      "playlist_source": "",
+      "source_rank": 102,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273f9f27162ab1ed45b8d7a7e98",
+      "popularity": 85,
+      "explicit": false,
+      "added_at": "2026-02-20T19:46:37Z"
+    },
+    {
+      "track_uri": "spotify:track:6kTwzV93qpcovlRPmBOXmn",
+      "isrc": "FR4E42227000",
+      "title": "World Hold On (Children Of The Sky) - FISHER Rework",
+      "artists": [
+        "Bob Sinclar",
+        "FISHER",
+        "Steve Edwards"
+      ],
+      "album": "World Hold On (Children Of The Sky) [FISHER Rework]",
+      "duration_ms": 178304,
+      "playlist_source": "",
+      "source_rank": 103,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273a03a119d2adb25e05b6042c3",
+      "popularity": 78,
+      "explicit": false,
+      "added_at": "2026-02-20T19:46:48Z"
+    },
+    {
+      "track_uri": "spotify:track:3d0WouFnFmr0K3kjeza3fF",
+      "isrc": "USSM10600677",
+      "title": "Hips Don't Lie (feat. Wyclef Jean)",
+      "artists": [
+        "Shakira",
+        "Wyclef Jean"
+      ],
+      "album": "Oral Fixation, Vol. 2 (Expanded Edition)",
+      "duration_ms": 220360,
+      "playlist_source": "",
+      "source_rank": 104,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27385432abc16fd92be0d435cb9",
+      "popularity": 87,
+      "explicit": false,
+      "added_at": "2026-02-20T19:46:57Z"
+    },
+    {
+      "track_uri": "spotify:track:20I8RduZC2PWMWTDCZuuAN",
+      "isrc": "GBCEL0300192",
+      "title": "Take Me Out",
+      "artists": [
+        "Franz Ferdinand"
+      ],
+      "album": "Franz Ferdinand",
+      "duration_ms": 237026,
+      "playlist_source": "",
+      "source_rank": 105,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273a5d1c06a8172d4861367953c",
+      "popularity": 84,
+      "explicit": false,
+      "added_at": "2026-02-20T19:47:55Z"
+    },
+    {
+      "track_uri": "spotify:track:4356Typ82hUiFAynbLYbPn",
+      "isrc": "USLF21000041",
+      "title": "DJ Got Us Fallin' In Love (feat. Pitbull)",
+      "artists": [
+        "USHER",
+        "Pitbull"
+      ],
+      "album": "Raymond v Raymond (Expanded Edition)",
+      "duration_ms": 220800,
+      "playlist_source": "",
+      "source_rank": 106,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27386b0c9728ad3ed338eaeea79",
+      "popularity": 85,
+      "explicit": false,
+      "added_at": "2026-02-20T19:49:03Z"
+    },
+    {
+      "track_uri": "spotify:track:3w3y8KPTfNeOKPiqUTakBh",
+      "isrc": "USAT21203287",
+      "title": "Locked out of Heaven",
+      "artists": [
+        "Bruno Mars"
+      ],
+      "album": "Unorthodox Jukebox",
+      "duration_ms": 233478,
+      "playlist_source": "",
+      "source_rank": 107,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273926f43e7cce571e62720fd46",
+      "popularity": 91,
+      "explicit": false,
+      "added_at": "2026-02-20T19:49:31Z"
+    },
+    {
+      "track_uri": "spotify:track:6PwjJ58I4t7Mae9xfZ9l9v",
+      "isrc": "USIR20400195",
+      "title": "Somebody Told Me",
+      "artists": [
+        "The Killers"
+      ],
+      "album": "Hot Fuss",
+      "duration_ms": 197200,
+      "playlist_source": "",
+      "source_rank": 108,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273ccdddd46119a4ff53eaf1f5d",
+      "popularity": 83,
+      "explicit": false,
+      "added_at": "2026-02-20T19:49:59Z"
+    },
+    {
+      "track_uri": "spotify:track:7ySUcLPVX7KudhnmNcgY2D",
+      "isrc": "USUM71026591",
+      "title": "S&M",
+      "artists": [
+        "Rihanna"
+      ],
+      "album": "Loud",
+      "duration_ms": 243600,
+      "playlist_source": "",
+      "source_rank": 109,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27331548865f7c729290b96c794",
+      "popularity": 85,
+      "explicit": true,
+      "added_at": "2026-02-20T19:50:08Z"
+    },
+    {
+      "track_uri": "spotify:track:5bcTCxgc7xVfSaMV3RuVke",
+      "isrc": "GBARL1700772",
+      "title": "Feels (feat. Pharrell Williams, Katy Perry & Big Sean)",
+      "artists": [
+        "Calvin Harris",
+        "Pharrell Williams",
+        "Katy Perry",
+        "Big Sean",
+        "Funk Wav"
+      ],
+      "album": "Funk Wav Bounces Vol.1",
+      "duration_ms": 223413,
+      "playlist_source": "",
+      "source_rank": 110,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2734d3fa5ce7ba599f4fd7803ef",
+      "popularity": 79,
+      "explicit": true,
+      "added_at": "2026-02-20T19:50:18Z"
+    },
+    {
+      "track_uri": "spotify:track:4QNpBfC0zvjKqPJcyqBy9W",
+      "isrc": "USJAY1100032",
+      "title": "Give Me Everything (feat. Nayer)",
+      "artists": [
+        "Pitbull",
+        "AFROJACK",
+        "Ne-Yo",
+        "Nayer"
+      ],
+      "album": "Planet Pit (Deluxe Version)",
+      "duration_ms": 252306,
+      "playlist_source": "",
+      "source_rank": 111,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2731dc7483a9fcfce54822a2f19",
+      "popularity": 88,
+      "explicit": false,
+      "added_at": "2026-02-20T19:50:36Z"
+    },
+    {
+      "track_uri": "spotify:track:62zFEHfAYl5kdHYOivj4BC",
+      "isrc": "USJAY1100015",
+      "title": "International Love (feat. Chris Brown)",
+      "artists": [
+        "Pitbull",
+        "Chris Brown"
+      ],
+      "album": "Planet Pit (Deluxe Version)",
+      "duration_ms": 227280,
+      "playlist_source": "",
+      "source_rank": 112,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2731dc7483a9fcfce54822a2f19",
+      "popularity": 82,
+      "explicit": false,
+      "added_at": "2026-02-20T19:51:14Z"
+    },
+    {
+      "track_uri": "spotify:track:0Hf4aIJpsN4Os2f0y0VqWl",
+      "isrc": "USRC11201328",
+      "title": "Feel This Moment (feat. Christina Aguilera)",
+      "artists": [
+        "Pitbull",
+        "Christina Aguilera"
+      ],
+      "album": "Global Warming: Meltdown (Deluxe Version)",
+      "duration_ms": 229500,
+      "playlist_source": "",
+      "source_rank": 113,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2732ffc2c580b6595a3e675a730",
+      "popularity": 81,
+      "explicit": false,
+      "added_at": "2026-02-20T19:51:26Z"
+    },
+    {
+      "track_uri": "spotify:track:30cSNer6TV8x2utjULVeQ5",
+      "isrc": "USUM70507379",
+      "title": "SOS",
+      "artists": [
+        "Rihanna"
+      ],
+      "album": "A Girl Like Me",
+      "duration_ms": 238920,
+      "playlist_source": "",
+      "source_rank": 114,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273d744a51e193d52170070062b",
+      "popularity": 79,
+      "explicit": false,
+      "added_at": "2026-02-20T19:51:45Z"
+    },
+    {
+      "track_uri": "spotify:track:6K4t31amVTZDgR3sKmwUJJ",
+      "isrc": "AUUM71500303",
+      "title": "The Less I Know The Better",
+      "artists": [
+        "Tame Impala"
+      ],
+      "album": "Currents",
+      "duration_ms": 216320,
+      "playlist_source": "",
+      "source_rank": 115,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2739e1cfc756886ac782e363d79",
+      "popularity": 89,
+      "explicit": true,
+      "added_at": "2026-02-20T19:52:32Z"
+    },
+    {
+      "track_uri": "spotify:track:6Rb0ptOEjBjPPQUlQtQGbL",
+      "isrc": "USJAY0900063",
+      "title": "Hotel Room Service",
+      "artists": [
+        "Pitbull"
+      ],
+      "album": "Pitbull Starring In Rebelution",
+      "duration_ms": 237640,
+      "playlist_source": "",
+      "source_rank": 116,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27317db13c5730433ca2f0088e0",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:52:53Z"
+    },
+    {
+      "track_uri": "spotify:track:0j2T0R9dR9qdJYsB7ciXhf",
+      "isrc": "USUM70741299",
+      "title": "Stronger",
+      "artists": [
+        "Kanye West"
+      ],
+      "album": "Graduation",
+      "duration_ms": 311866,
+      "playlist_source": "",
+      "source_rank": 117,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27326f7f19c7f0381e56156c94a",
+      "popularity": 83,
+      "explicit": true,
+      "added_at": "2026-02-20T19:54:03Z"
+    },
+    {
+      "track_uri": "spotify:track:3GiORO0zRwRT3g9CCklzkQ",
+      "isrc": "QZQAY2417164",
+      "title": "It's That Time - FISHER Remix",
+      "artists": [
+        "Marlon Hoffstadt",
+        "FISHER"
+      ],
+      "album": "It's That Time (FISHER Remix)",
+      "duration_ms": 171717,
+      "playlist_source": "",
+      "source_rank": 118,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27331f60a0ce2b1c6588d80877d",
+      "popularity": 71,
+      "explicit": false,
+      "added_at": "2026-02-20T19:55:55Z"
+    },
+    {
+      "track_uri": "spotify:track:6cpk00i5TxCqSeqNi2HuIe",
+      "isrc": "USUM71203514",
+      "title": "One More Night",
+      "artists": [
+        "Maroon 5"
+      ],
+      "album": "Overexposed Track By Track",
+      "duration_ms": 219546,
+      "playlist_source": "",
+      "source_rank": 119,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273fc8633e22a7dba6aab817bff",
+      "popularity": 81,
+      "explicit": false,
+      "added_at": "2026-02-20T19:57:30Z"
+    },
+    {
+      "track_uri": "spotify:track:2e7s0oEzUoJtDSPtYJuVvD",
+      "isrc": "QMUY41500008",
+      "title": "Lean On (feat. MØ & DJ Snake)",
+      "artists": [
+        "Major Lazer",
+        "MØ",
+        "DJ Snake"
+      ],
+      "album": "Peace Is the Mission",
+      "duration_ms": 176561,
+      "playlist_source": "",
+      "source_rank": 120,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2738e7451dfba6465648f80dca3",
+      "popularity": 79,
+      "explicit": false,
+      "added_at": "2026-02-20T19:58:03Z"
+    },
+    {
+      "track_uri": "spotify:track:6ECp64rv50XVz93WvxXMGF",
+      "isrc": "USJAY0300080",
+      "title": "This Love",
+      "artists": [
+        "Maroon 5"
+      ],
+      "album": "Songs About Jane: 10th Anniversary Edition",
+      "duration_ms": 206200,
+      "playlist_source": "",
+      "source_rank": 121,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27392f2d790c6a97b195f66d51e",
+      "popularity": 86,
+      "explicit": false,
+      "added_at": "2026-02-20T19:58:20Z"
+    },
+    {
+      "track_uri": "spotify:track:7pYfyrMNPn3wtoCyqcTVoI",
+      "isrc": "USUM71109132",
+      "title": "Moves Like Jagger - Studio Recording From \"The Voice\" Performance",
+      "artists": [
+        "Maroon 5",
+        "Christina Aguilera"
+      ],
+      "album": "Hands All Over (Revised International Standard version)",
+      "duration_ms": 201493,
+      "playlist_source": "",
+      "source_rank": 122,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2739585ff55fff75c5c07a619cb",
+      "popularity": 82,
+      "explicit": false,
+      "added_at": "2026-02-20T19:58:32Z"
+    },
+    {
+      "track_uri": "spotify:track:61dCUoMCg28qEBzrW6htYM",
+      "isrc": "GBAHS1300498",
+      "title": "Rather Be (feat. Jess Glynne)",
+      "artists": [
+        "Clean Bandit",
+        "Jess Glynne"
+      ],
+      "album": "New Eyes",
+      "duration_ms": 227833,
+      "playlist_source": "",
+      "source_rank": 123,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2735ef315d54fd701725176292e",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T19:59:20Z"
+    },
+    {
+      "track_uri": "spotify:track:6I9VzXrHxO9rA9A5euc8Ak",
+      "isrc": "USJI10301005",
+      "title": "Toxic",
+      "artists": [
+        "Britney Spears"
+      ],
+      "album": "In The Zone",
+      "duration_ms": 198800,
+      "playlist_source": "",
+      "source_rank": 124,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273efc6988972cb04105f002cd4",
+      "popularity": 86,
+      "explicit": false,
+      "added_at": "2026-02-20T19:59:52Z"
+    },
+    {
+      "track_uri": "spotify:track:3MjUtNVVq3C8Fn0MP3zhXa",
+      "isrc": "USJI19810404",
+      "title": "...Baby One More Time",
+      "artists": [
+        "Britney Spears"
+      ],
+      "album": "...Baby One More Time (Digital Deluxe Version)",
+      "duration_ms": 211066,
+      "playlist_source": "",
+      "source_rank": 125,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27336cf58e3e7cf36a145b1da18",
+      "popularity": 84,
+      "explicit": false,
+      "added_at": "2026-02-20T20:00:24Z"
+    },
+    {
+      "track_uri": "spotify:track:0r4iLyCpW9e27ATCupFF64",
+      "isrc": "GBUM71003721",
+      "title": "Dynamite",
+      "artists": [
+        "Taio Cruz"
+      ],
+      "album": "Rokstarr (Special Edition)",
+      "duration_ms": 202613,
+      "playlist_source": "",
+      "source_rank": 126,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273c434f98f315c12a0f4d049a0",
+      "popularity": 70,
+      "explicit": false,
+      "added_at": "2026-02-20T20:03:07Z"
+    },
+    {
+      "track_uri": "spotify:track:5aIVCx5tnk0ntmdiinnYvw",
+      "isrc": "USSM12305126",
+      "title": "Water",
+      "artists": [
+        "Tyla"
+      ],
+      "album": "Water",
+      "duration_ms": 200255,
+      "playlist_source": "",
+      "source_rank": 127,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273d20231861e86a6f74ef2393e",
+      "popularity": 85,
+      "explicit": false,
+      "added_at": "2026-02-20T20:03:59Z"
+    },
+    {
+      "track_uri": "spotify:track:1AWQoqb9bSvzTjaLralEkT",
+      "isrc": "USJI10200367",
+      "title": "Rock Your Body",
+      "artists": [
+        "Justin Timberlake"
+      ],
+      "album": "Justified",
+      "duration_ms": 267266,
+      "playlist_source": "",
+      "source_rank": 128,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273346a5742374ab4cf9ed32dee",
+      "popularity": 83,
+      "explicit": false,
+      "added_at": "2026-02-20T20:04:23Z"
+    },
+    {
+      "track_uri": "spotify:track:7fLzbEOBOae9lUnOwr7Tse",
+      "isrc": "FRZID0900480",
+      "title": "Memories (feat. Kid Cudi)",
+      "artists": [
+        "David Guetta",
+        "Kid Cudi"
+      ],
+      "album": "One More Love",
+      "duration_ms": 210093,
+      "playlist_source": "",
+      "source_rank": 129,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2731813115ff10c5f5ae028321d",
+      "popularity": 82,
+      "explicit": false,
+      "added_at": "2026-02-20T20:06:10Z"
+    },
+    {
+      "track_uri": "spotify:track:6lbhWl34Il0WXm5pX1fM9E",
+      "isrc": "USRC11301140",
+      "title": "Up Down (Do This All Day) (feat. B.o.B)",
+      "artists": [
+        "T-Pain",
+        "B.o.B"
+      ],
+      "album": "Happy Hour: The Greatest Hits",
+      "duration_ms": 231093,
+      "playlist_source": "",
+      "source_rank": 130,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2733d537424bb92aa2283f62595",
+      "popularity": 81,
+      "explicit": true,
+      "added_at": "2026-02-20T20:07:34Z"
+    },
+    {
+      "track_uri": "spotify:track:5w048fMWMdqxT2UAyXXB1Z",
+      "isrc": "USUM71405403",
+      "title": "Problem",
+      "artists": [
+        "Ariana Grande",
+        "Iggy Azalea"
+      ],
+      "album": "My Everything (Deluxe)",
+      "duration_ms": 193920,
+      "playlist_source": "",
+      "source_rank": 131,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2739e730d8fbd256885242f1e96",
+      "popularity": 53,
+      "explicit": false,
+      "added_at": "2026-02-20T20:07:58Z"
+    },
+    {
+      "track_uri": "spotify:track:3rWbIR3rJIT0Rpu3iR9ZXg",
+      "isrc": "USUM71409719",
+      "title": "Break Free",
+      "artists": [
+        "Ariana Grande",
+        "Zedd"
+      ],
+      "album": "My Everything (Deluxe)",
+      "duration_ms": 214840,
+      "playlist_source": "",
+      "source_rank": 132,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2739e730d8fbd256885242f1e96",
+      "popularity": 57,
+      "explicit": false,
+      "added_at": "2026-02-20T20:08:52Z"
+    },
+    {
+      "track_uri": "spotify:track:0TzxcB6dK46vgXZT2P8qeR",
+      "isrc": "QM7XC1400004",
+      "title": "Trap Queen",
+      "artists": [
+        "Fetty Wap"
+      ],
+      "album": "Fetty Wap",
+      "duration_ms": 222128,
+      "playlist_source": "",
+      "source_rank": 133,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27302928b251e41844f5186920e",
+      "popularity": 66,
+      "explicit": true,
+      "added_at": "2026-02-20T20:10:48Z"
+    },
+    {
+      "track_uri": "spotify:track:0TwBtDAWpkpM3srywFVOV5",
+      "isrc": "USSM10305425",
+      "title": "Crazy In Love (feat. JAY-Z)",
+      "artists": [
+        "Beyoncé",
+        "JAY-Z"
+      ],
+      "album": "Dangerously In Love",
+      "duration_ms": 235933,
+      "playlist_source": "",
+      "source_rank": 134,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273a9fd4a0405945cd51e8de130",
+      "popularity": 80,
+      "explicit": false,
+      "added_at": "2026-02-20T20:11:50Z"
+    },
+    {
+      "track_uri": "spotify:track:3qI94hINNNeb4S7xQi18lS",
+      "isrc": "USSM17801024",
+      "title": "Blame It on the Boogie",
+      "artists": [
+        "The Jacksons"
+      ],
+      "album": "Destiny",
+      "duration_ms": 215319,
+      "playlist_source": "",
+      "source_rank": 135,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2739daf7b461a827acbbb0e4971",
+      "popularity": 74,
+      "explicit": false,
+      "added_at": "2026-02-20T20:12:26Z"
+    },
+    {
+      "track_uri": "spotify:track:3GpbwCm3YxiWDvy29Uo3vP",
+      "isrc": "USAT20900156",
+      "title": "Right Round",
+      "artists": [
+        "Flo Rida",
+        "Kesha"
+      ],
+      "album": "R.O.O.T.S. (Route of Overcoming the Struggle)",
+      "duration_ms": 204640,
+      "playlist_source": "",
+      "source_rank": 136,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27318aa5d7e6d484b832cd5d03f",
+      "popularity": 83,
+      "explicit": false,
+      "added_at": "2026-02-20T20:13:05Z"
+    },
+    {
+      "track_uri": "spotify:track:2LEF1A8DOZ9wRYikWgVlZ8",
+      "isrc": "USAT21101961",
+      "title": "Good Feeling",
+      "artists": [
+        "Flo Rida"
+      ],
+      "album": "Wild Ones",
+      "duration_ms": 248133,
+      "playlist_source": "",
+      "source_rank": 137,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27315785fa4f22f8c50902b3a42",
+      "popularity": 81,
+      "explicit": false,
+      "added_at": "2026-02-20T20:13:52Z"
+    },
+    {
+      "track_uri": "spotify:track:3bC1ahPIYt1btJzSSEyyrF",
+      "isrc": "USAT21201745",
+      "title": "Whistle",
+      "artists": [
+        "Flo Rida"
+      ],
+      "album": "Wild Ones",
+      "duration_ms": 224653,
+      "playlist_source": "",
+      "source_rank": 138,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27315785fa4f22f8c50902b3a42",
+      "popularity": 79,
+      "explicit": false,
+      "added_at": "2026-02-20T20:14:31Z"
+    },
+    {
+      "track_uri": "spotify:track:2iJuuzV8P9Yz0VSurttIV5",
+      "isrc": "USUM71215597",
+      "title": "Scream & Shout",
+      "artists": [
+        "will.i.am",
+        "Britney Spears"
+      ],
+      "album": "#willpower",
+      "duration_ms": 283400,
+      "playlist_source": "",
+      "source_rank": 139,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273e6082141bd7c86ae9f11ea26",
+      "popularity": 80,
+      "explicit": true,
+      "added_at": "2026-02-20T20:15:24Z"
+    },
+    {
+      "track_uri": "spotify:track:0SiywuOBRcynK0uKGWdCnn",
+      "isrc": "USUM70918596",
+      "title": "Bad Romance",
+      "artists": [
+        "Lady Gaga"
+      ],
+      "album": "The Fame Monster (Deluxe Edition)",
+      "duration_ms": 294573,
+      "playlist_source": "",
+      "source_rank": 140,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2735c9890c0456a3719eeecd8aa",
+      "popularity": 86,
+      "explicit": true,
+      "added_at": "2026-02-20T20:15:58Z"
+    },
+    {
+      "track_uri": "spotify:track:32OlwWuMpZ6b0aN2RZOeMS",
+      "isrc": "GBARL1401524",
+      "title": "Uptown Funk (feat. Bruno Mars)",
+      "artists": [
+        "Mark Ronson",
+        "Bruno Mars"
+      ],
+      "album": "Uptown Special",
+      "duration_ms": 269658,
+      "playlist_source": "",
+      "source_rank": 141,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2739860171ddfee17f77a570cf6",
+      "popularity": 86,
+      "explicit": false,
+      "added_at": "2026-02-20T20:16:45Z"
+    },
+    {
+      "track_uri": "spotify:track:4Y7XAxTANhu3lmnLAzhWJW",
+      "isrc": "USRC11401783",
+      "title": "Fireball (feat. John Ryan)",
+      "artists": [
+        "Pitbull",
+        "John Ryan"
+      ],
+      "album": "Globalization",
+      "duration_ms": 236253,
+      "playlist_source": "",
+      "source_rank": 142,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273e6efeff81a318670a292090f",
+      "popularity": 82,
+      "explicit": false,
+      "added_at": "2026-02-20T20:16:55Z"
+    },
+    {
+      "track_uri": "spotify:track:20I6sIOMTCkB6w7ryavxtO",
+      "isrc": "CAB391100615",
+      "title": "Call Me Maybe",
+      "artists": [
+        "Carly Rae Jepsen"
+      ],
+      "album": "Kiss",
+      "duration_ms": 193400,
+      "playlist_source": "",
+      "source_rank": 143,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273d3ee4bf67c2ac2154006ad72",
+      "popularity": 83,
+      "explicit": false,
+      "added_at": "2026-02-20T20:19:44Z"
+    },
+    {
+      "track_uri": "spotify:track:6CjtS2JZH9RkDz5UVInsa9",
+      "isrc": "GMM881200003",
+      "title": "Thrift Shop (feat. Wanz)",
+      "artists": [
+        "Macklemore & Ryan Lewis",
+        "Macklemore",
+        "Ryan Lewis",
+        "Wanz"
+      ],
+      "album": "The Heist",
+      "duration_ms": 235613,
+      "playlist_source": "",
+      "source_rank": 144,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2732a6b364528b128a4a17d100d",
+      "popularity": 77,
+      "explicit": true,
+      "added_at": "2026-02-20T20:20:20Z"
+    },
+    {
+      "track_uri": "spotify:track:3cHyrEgdyYRjgJKSOiOtcS",
+      "isrc": "USRC11301695",
+      "title": "Timber",
+      "artists": [
+        "Pitbull",
+        "Kesha"
+      ],
+      "album": "Global Warming: Meltdown (Deluxe Version)",
+      "duration_ms": 204134,
+      "playlist_source": "",
+      "source_rank": 145,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2732ffc2c580b6595a3e675a730",
+      "popularity": 84,
+      "explicit": false,
+      "added_at": "2026-02-20T20:20:54Z"
+    },
+    {
+      "track_uri": "spotify:track:3dPQuX8Gs42Y7b454ybpMR",
+      "isrc": "USVT10300001",
+      "title": "Seven Nation Army",
+      "artists": [
+        "The White Stripes"
+      ],
+      "album": "Elephant",
+      "duration_ms": 232106,
+      "playlist_source": "",
+      "source_rank": 146,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2737028981d09d2e5833c9c78ad",
+      "popularity": 84,
+      "explicit": false,
+      "added_at": "2026-02-20T20:21:36Z"
+    },
+    {
+      "track_uri": "spotify:track:6etwirSInfuJrSOlogS6Sh",
+      "isrc": "USAT20706210",
+      "title": "American Boy",
+      "artists": [
+        "Estelle",
+        "Kanye West"
+      ],
+      "album": "Shine",
+      "duration_ms": 284733,
+      "playlist_source": "",
+      "source_rank": 147,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27398dc3e242a818007dd67b7c5",
+      "popularity": 82,
+      "explicit": true,
+      "added_at": "2026-02-20T20:21:53Z"
+    },
+    {
+      "track_uri": "spotify:track:4fxF8ljwryMZX5c9EKrLFE",
+      "isrc": "GBAAA9500003",
+      "title": "Boombastic",
+      "artists": [
+        "Shaggy"
+      ],
+      "album": "Boombastic",
+      "duration_ms": 249933,
+      "playlist_source": "",
+      "source_rank": 148,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27311394cad51642144dc4014b3",
+      "popularity": 74,
+      "explicit": false,
+      "added_at": "2026-02-20T20:22:03Z"
+    },
+    {
+      "track_uri": "spotify:track:1Hv1VTm8zeOeybub15mA2R",
+      "isrc": "GBBBM8400016",
+      "title": "Smooth Operator - Single Version",
+      "artists": [
+        "Sade"
+      ],
+      "album": "The Best of Sade",
+      "duration_ms": 258693,
+      "playlist_source": "",
+      "source_rank": 149,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2735e25e034e25258b356774c79",
+      "popularity": 82,
+      "explicit": false,
+      "added_at": "2026-02-20T20:24:03Z"
+    },
+    {
+      "track_uri": "spotify:track:6UAgnw2w3AVwLg1p7sE7v4",
+      "isrc": "SEVUM1100103",
+      "title": "I Follow Rivers - The Magician Remix",
+      "artists": [
+        "Lykke Li",
+        "The Magician"
+      ],
+      "album": "Wounded Rhymes",
+      "duration_ms": 279635,
+      "playlist_source": "",
+      "source_rank": 150,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2733526a120761b8ff11389f1ec",
+      "popularity": 68,
+      "explicit": false,
+      "added_at": "2026-02-20T20:24:33Z"
+    },
+    {
+      "track_uri": "spotify:track:5YSngr1gWANU5wMQXZbAtq",
+      "isrc": "FRZ029800880",
+      "title": "La tribu de Dana",
+      "artists": [
+        "Manau"
+      ],
+      "album": "Panique Celtique",
+      "duration_ms": 287306,
+      "playlist_source": "",
+      "source_rank": 151,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273b8d03addeb59372a67cddaf5",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T20:28:10Z"
+    },
+    {
+      "track_uri": "spotify:track:0E2ckO3QKtQ8dAUDNNec6a",
+      "isrc": "FR33Y0300029",
+      "title": "Sexy pour moi! - Mix 2",
+      "artists": [
+        "Tragédie"
+      ],
+      "album": "Tragédie",
+      "duration_ms": 216493,
+      "playlist_source": "",
+      "source_rank": 152,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273433afa18620ebce179b54b14",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T20:28:49Z"
+    },
+    {
+      "track_uri": "spotify:track:7hWdBxuf7muFh40UFiNtt8",
+      "isrc": "FR9H49100050",
+      "title": "Fruit de la passion",
+      "artists": [
+        "Francky Vincent"
+      ],
+      "album": "Mon Fest'Of",
+      "duration_ms": 237106,
+      "playlist_source": "",
+      "source_rank": 153,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27315d830d5d736c0c58f4a6121",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T20:29:04Z"
+    },
+    {
+      "track_uri": "spotify:track:10lijBYvQh0gbkX2e3BnLR",
+      "isrc": "FRZ160400056",
+      "title": "Femme Like U - Radio Edit",
+      "artists": [
+        "K.Maro"
+      ],
+      "album": "La Good Life",
+      "duration_ms": 243573,
+      "playlist_source": "",
+      "source_rank": 154,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2735df550093633bc88378d4958",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T20:29:44Z"
+    },
+    {
+      "track_uri": "spotify:track:7tNvhXOkU7r4xsSa6Q9xVJ",
+      "isrc": "GBBRL9973060",
+      "title": "Sexbomb - Peppermint Disco Radio Edit",
+      "artists": [
+        "Tom Jones",
+        "Mousse T."
+      ],
+      "album": "Reload",
+      "duration_ms": 233506,
+      "playlist_source": "",
+      "source_rank": 155,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27376afa487627e396e4a64f8b2",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T20:30:24Z"
+    },
+    {
+      "track_uri": "spotify:track:4c9PMOg5YtNzU7o8CYTOmb",
+      "isrc": "FR03F9600010",
+      "title": "Alabina - Original 1996",
+      "artists": [
+        "Alabina",
+        "Los Niños De Sara"
+      ],
+      "album": "The Album of Alabina & Los Niños de Sara",
+      "duration_ms": 225666,
+      "playlist_source": "",
+      "source_rank": 157,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273f756c937653489073baa5e07",
+      "popularity": 52,
+      "explicit": false,
+      "added_at": "2026-02-20T20:32:43Z"
+    },
+    {
+      "track_uri": "spotify:track:2wkoeulxiywQoKtniBbTHJ",
+      "isrc": "FRZ089601910",
+      "title": "Alane - Radio Version",
+      "artists": [
+        "Wes"
+      ],
+      "album": "Welenga",
+      "duration_ms": 220133,
+      "playlist_source": "",
+      "source_rank": 158,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273804a86b7e4ba6b7d8b780d42",
+      "popularity": 53,
+      "explicit": true,
+      "added_at": "2026-02-20T20:33:16Z"
+    },
+    {
+      "track_uri": "spotify:track:54OR1VDpfkBuOY5zZjhZAY",
+      "isrc": "FR6V80878846",
+      "title": "YMCA - Original Version 1978",
+      "artists": [
+        "Village People"
+      ],
+      "album": "YMCA",
+      "duration_ms": 286800,
+      "playlist_source": "",
+      "source_rank": 159,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273dbf223dbb6abdffa642eb287",
+      "popularity": 70,
+      "explicit": false,
+      "added_at": "2026-02-20T20:34:11Z"
+    },
+    {
+      "track_uri": "spotify:track:57Y3UccJEJqT8w8RWkUAz0",
+      "isrc": "USMO18000379",
+      "title": "Upside Down",
+      "artists": [
+        "Diana Ross"
+      ],
+      "album": "Diana",
+      "duration_ms": 244826,
+      "playlist_source": "",
+      "source_rank": 160,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2735334fdec11d3cee1ba545a56",
+      "popularity": 2,
+      "explicit": false,
+      "added_at": "2026-02-20T20:35:22Z"
+    },
+    {
+      "track_uri": "spotify:track:0hbGMlcYY0NpKfFYfQuiXT",
+      "isrc": "FRZ019203450",
+      "title": "Ya Rayah",
+      "artists": [
+        "Rachid Taha"
+      ],
+      "album": "Rachid Taha",
+      "duration_ms": 374506,
+      "playlist_source": "",
+      "source_rank": 162,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273394ba1a2021e5b3e3719c930",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T20:36:35Z"
+    },
+    {
+      "track_uri": "spotify:track:0pmaeOWeGExmy7vT0beYZL",
+      "isrc": "NLA910160061",
+      "title": "Live Is Life (feat. Dj Ötzi)",
+      "artists": [
+        "Hermes House Band",
+        "DJ Ötzi"
+      ],
+      "album": "Champions!: The Greatest Stadium Hits",
+      "duration_ms": 208053,
+      "playlist_source": "",
+      "source_rank": 163,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2735c623a145115a0f2a09f3da9",
+      "popularity": 0,
+      "explicit": false,
+      "added_at": "2026-02-20T20:37:15Z"
+    },
+    {
+      "track_uri": "spotify:track:4PDlQ7p40EaUaXtzY75kfi",
+      "isrc": "FR9P41000001",
+      "title": "Ce matin va être une pure soirée (feat. Big Ali, PZK, Dogg Soso et DJ Chris Prolls)",
+      "artists": [
+        "Fatal Bazooka",
+        "Big Ali",
+        "Chris Prolls",
+        "Dogg Soso",
+        "PZK"
+      ],
+      "album": "Ce matin va être une pure soirée (feat. Big Ali, Chris Prolls & Dogg Soso & PZK)",
+      "duration_ms": 213680,
+      "playlist_source": "",
+      "source_rank": 164,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273c52122298b59ac2124b1eea0",
+      "popularity": 56,
+      "explicit": false,
+      "added_at": "2026-02-20T20:39:30Z"
+    },
+    {
+      "track_uri": "spotify:track:5UCPOJs8VJARoIX6acKRuJ",
+      "isrc": "ITA199800041",
+      "title": "The Rhythm Of The Night",
+      "artists": [
+        "Corona"
+      ],
+      "album": "The Rhythm of the Night",
+      "duration_ms": 264280,
+      "playlist_source": "",
+      "source_rank": 165,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27379d8deb8e9226a33f4e2699a",
+      "popularity": 73,
+      "explicit": false,
+      "added_at": "2026-02-20T20:39:46Z"
+    },
+    {
+      "track_uri": "spotify:track:3PR79C1jVvLLLmgdyHkXl3",
+      "isrc": "GBAYE0400454",
+      "title": "That's the Way (I Like It) - 2004 Remaster",
+      "artists": [
+        "KC & The Sunshine Band"
+      ],
+      "album": "KC & the Sunshine Band",
+      "duration_ms": 185106,
+      "playlist_source": "",
+      "source_rank": 166,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27390298163e25342e58d153899",
+      "popularity": 67,
+      "explicit": false,
+      "added_at": "2026-02-20T20:40:22Z"
+    },
+    {
+      "track_uri": "spotify:track:43THPstJP6RXLMd7ryXyNf",
+      "isrc": "FRZ188400070",
+      "title": "Marcia Baïla",
+      "artists": [
+        "Les Rita Mitsouko"
+      ],
+      "album": "Rita Mitsouko",
+      "duration_ms": 335746,
+      "playlist_source": "",
+      "source_rank": 167,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273cac6eb41ca7a0ceac153e68d",
+      "popularity": 57,
+      "explicit": false,
+      "added_at": "2026-02-20T20:40:37Z"
+    },
+    {
+      "track_uri": "spotify:track:5EMqO0RbL4pm5uVBnE8pTo",
+      "isrc": "FRZ167701840",
+      "title": "Je vais à Rio",
+      "artists": [
+        "Claude François"
+      ],
+      "album": "Claude François",
+      "duration_ms": 203400,
+      "playlist_source": "",
+      "source_rank": 168,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273846604a7b2bb8a6fc6d5886c",
+      "popularity": 42,
+      "explicit": false,
+      "added_at": "2026-02-20T20:41:11Z"
+    },
+    {
+      "track_uri": "spotify:track:6LxFuAjKARWoTxnvKGzPQF",
+      "isrc": "FR7U61200382",
+      "title": "Mme Pavoshko",
+      "artists": [
+        "Black M"
+      ],
+      "album": "Les yeux plus gros que le monde",
+      "duration_ms": 255840,
+      "playlist_source": "",
+      "source_rank": 169,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273310ee6bdf4c9a1fc4cebcb47",
+      "popularity": 57,
+      "explicit": false,
+      "added_at": "2026-02-20T20:41:33Z"
+    },
+    {
+      "track_uri": "spotify:track:03aENfSuuy3VS0sbgH7u1D",
+      "isrc": "FR22F1701790",
+      "title": "Mi Gente",
+      "artists": [
+        "J Balvin",
+        "Willy William"
+      ],
+      "album": "Mi Gente",
+      "duration_ms": 189029,
+      "playlist_source": "",
+      "source_rank": 170,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27390a221d4840d6bda3956beea",
+      "popularity": 67,
+      "explicit": false,
+      "added_at": "2026-02-20T20:45:49Z"
+    },
+    {
+      "track_uri": "spotify:track:52SZqPgS9L8uUNZeGSsU7o",
+      "isrc": "BXG6R1700002",
+      "title": "Olha a Explosão",
+      "artists": [
+        "MC Kevinho"
+      ],
+      "album": "Olha a Explosão",
+      "duration_ms": 162073,
+      "playlist_source": "",
+      "source_rank": 171,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b27320de5e965749c87edd9daf53",
+      "popularity": 54,
+      "explicit": false,
+      "added_at": "2026-02-20T20:49:34Z"
+    },
+    {
+      "track_uri": "spotify:track:5lWSa1rmuSL6OBPOnkAqoa",
+      "isrc": "DED160000010",
+      "title": "Rasputin",
+      "artists": [
+        "Boney M."
+      ],
+      "album": "Daddy Cool",
+      "duration_ms": 220666,
+      "playlist_source": "",
+      "source_rank": 172,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b273d792d961638fd28f8d281947",
+      "popularity": 71,
+      "explicit": false,
+      "added_at": "2026-02-20T20:52:26Z"
+    },
+    {
+      "track_uri": "spotify:track:6b3b7lILUJqXcp6w9wNQSm",
+      "isrc": "USRC11600201",
+      "title": "Cheap Thrills (feat. Sean Paul)",
+      "artists": [
+        "Sia",
+        "Sean Paul"
+      ],
+      "album": "Cheap Thrills (feat. Sean Paul)",
+      "duration_ms": 224813,
+      "playlist_source": "",
+      "source_rank": 173,
+      "album_art_url": "https://i.scdn.co/image/ab67616d0000b2739f5a5f3d50cd3939ba8e465c",
+      "popularity": 69,
+      "explicit": false,
+      "added_at": "2026-02-20T20:53:54Z"
+    }
+  ]
+}
