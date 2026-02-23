@@ -560,7 +560,7 @@ Expected: ALL PASSED with no regressions
 
 **Step 2: Manual smoke test**
 
-Run: `cd /Users/mars/spt-dl && python -m sptdl doctor`
+Run: `cd <repo-root> && python -m sptdl doctor`
 Expected: doctor command works, and if output/ exists, check for sptdl.log
 
 **Step 3: Final commit if any fixes needed**

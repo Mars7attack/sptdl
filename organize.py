@@ -128,6 +128,27 @@ def find_best_match(track_name, artist_name, available_files):
     return None, best_score
 
 
+def resolve_playlist_dir(playlist_name):
+    """Resolve a playlist directory safely under PLAYLISTS_DIR.
+
+    Returns None when the playlist name is empty, absolute, or escapes
+    the playlists root.
+    """
+    cleaned = playlist_name.strip()
+    if not cleaned:
+        return None
+
+    raw = Path(cleaned)
+    if raw.is_absolute():
+        return None
+
+    candidate = (PLAYLISTS_DIR / raw).resolve()
+    playlists_root = PLAYLISTS_DIR.resolve()
+    if candidate == playlists_root or playlists_root in candidate.parents:
+        return candidate
+    return None
+
+
 def main():
     if len(sys.argv) != 2:
         print("Usage : python organize.py <fichier_csv>")
@@ -169,6 +190,7 @@ def main():
     total = len(entries)
     moved = 0
     not_found = []
+    invalid_playlists = 0
     claimed = set()
 
     for i, (track, artist, playlist) in enumerate(entries, 1):
@@ -178,7 +200,12 @@ def main():
 
         if match:
             claimed.add(match)
-            dest_dir = PLAYLISTS_DIR / playlist
+            dest_dir = resolve_playlist_dir(playlist)
+            if dest_dir is None:
+                invalid_playlists += 1
+                print(f"  *** PLAYLIST INVALIDE : {playlist!r}")
+                not_found.append((track, artist, score))
+                continue
             dest_dir.mkdir(parents=True, exist_ok=True)
             src = DOWNLOADS_DIR / match
             dst = dest_dir / match
@@ -204,6 +231,8 @@ def main():
         print(f"\nNon trouvés ({len(not_found)}) :")
         for track, artist, score in not_found:
             print(f"  - {track} — {artist}  (score {score:.2f})")
+    if invalid_playlists:
+        print(f"\nPlaylists invalides ignorees : {invalid_playlists}")
 
     remaining = available - claimed
     if remaining:

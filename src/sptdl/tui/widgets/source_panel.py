@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from textual import events
 from textual.app import ComposeResult
 from textual.containers import Horizontal
 from textual.message import Message
 from textual.reactive import reactive
 from textual.widget import Widget
-from textual.widgets import Input, Static
+from textual.widgets import Input, RadioButton, RadioSet, Static
 
 from sptdl.tui.theme import DJ_SYMBOLS
 
@@ -29,14 +30,16 @@ class SourcePanel(Widget):
     }
 
     SourcePanel .knob-row {
-        height: 3;
+        height: auto;
         padding: 0 1;
     }
 
-    SourcePanel .knob-option {
-        min-width: 30;
-        height: 1;
-        padding: 0 2;
+    SourcePanel RadioSet {
+        width: 1fr;
+    }
+
+    SourcePanel RadioButton {
+        padding: 0 1;
     }
 
     SourcePanel .knob-active {
@@ -65,50 +68,52 @@ class SourcePanel(Widget):
     def compose(self) -> ComposeResult:
         yield Static(f"─ INPUT {DJ_SYMBOLS['led_strip']} ─", classes="panel-header")
         with Horizontal(classes="knob-row"):
-            yield Static(
-                f"{DJ_SYMBOLS['knob_on']} (( )) URL Spotify",
-                id="knob-url",
-                classes="knob-option knob-active",
-            )
-            yield Static(
-                f"{DJ_SYMBOLS['knob_off']} (( )) Fichier CSV",
-                id="knob-csv",
-                classes="knob-option knob-inactive",
-            )
+            with RadioSet(id="source-mode"):
+                yield RadioButton(
+                    "URL Spotify",
+                    id="knob-url",
+                    value=True,
+                    classes="knob-active",
+                )
+                yield RadioButton(
+                    "Fichier CSV",
+                    id="knob-csv",
+                    classes="knob-inactive",
+                )
         yield Input(
             placeholder="https://open.spotify.com/playlist/...",
             id="source-input",
             classes="source-input",
         )
 
-    def on_static_click(self, event: Static.Click) -> None:
-        """Toggle source type when clicking a knob label."""
-        widget_id = event.static.id or ""
-        if widget_id == "knob-url":
-            self.source_type = "url"
-        elif widget_id == "knob-csv":
+    def on_radio_set_changed(self, event: RadioSet.Changed) -> None:
+        """Sync source type when the radio selection changes."""
+        if event.radio_set.id != "source-mode":
+            return
+        if event.pressed.id == "knob-csv":
             self.source_type = "csv"
+        else:
+            self.source_type = "url"
+        self.post_message(self.SourceChanged(self.source_type, self.value))
 
     def watch_source_type(self, value: str) -> None:
         """Update knob visuals and input placeholder."""
         try:
-            knob_url = self.query_one("#knob-url", Static)
-            knob_csv = self.query_one("#knob-csv", Static)
+            knob_url = self.query_one("#knob-url", RadioButton)
+            knob_csv = self.query_one("#knob-csv", RadioButton)
             inp = self.query_one("#source-input", Input)
         except Exception:
             return
 
         if value == "url":
-            knob_url.update(f"{DJ_SYMBOLS['knob_on']} (( )) URL Spotify")
-            knob_url.set_classes("knob-option knob-active")
-            knob_csv.update(f"{DJ_SYMBOLS['knob_off']} (( )) Fichier CSV")
-            knob_csv.set_classes("knob-option knob-inactive")
+            knob_url.value = True
+            knob_url.set_classes("knob-active")
+            knob_csv.set_classes("knob-inactive")
             inp.placeholder = "https://open.spotify.com/playlist/..."
         else:
-            knob_url.update(f"{DJ_SYMBOLS['knob_off']} (( )) URL Spotify")
-            knob_url.set_classes("knob-option knob-inactive")
-            knob_csv.update(f"{DJ_SYMBOLS['knob_on']} (( )) Fichier CSV")
-            knob_csv.set_classes("knob-option knob-active")
+            knob_csv.value = True
+            knob_url.set_classes("knob-inactive")
+            knob_csv.set_classes("knob-active")
             inp.placeholder = "/chemin/vers/fichier.csv"
 
     def on_input_changed(self, event: Input.Changed) -> None:
@@ -123,3 +128,18 @@ class SourcePanel(Widget):
     def action_toggle_source(self) -> None:
         """Toggle between URL and CSV."""
         self.source_type = "csv" if self.source_type == "url" else "url"
+
+    def on_key(self, event: events.Key) -> None:
+        """Arrow-key toggle when source radio set is focused."""
+        focused = self.app.focused
+        if focused is None or focused.id != "source-mode":
+            return
+
+        if event.key in ("right", "down"):
+            self.source_type = "csv"
+            event.stop()
+            event.prevent_default()
+        elif event.key in ("left", "up"):
+            self.source_type = "url"
+            event.stop()
+            event.prevent_default()

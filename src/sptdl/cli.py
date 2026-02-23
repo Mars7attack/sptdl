@@ -439,7 +439,16 @@ def run(
         raise typer.Exit(1)
 
     from sptdl.log import setup_logging
-    setup_logging(out_dir)
+    from sptdl.paths import next_output_dir
+
+    resolved_out_dir = next_output_dir(out_dir, allow_existing=resume)
+    if resolved_out_dir != out_dir:
+        console.print(
+            "[yellow]Dossier de sortie existant detecte.[/yellow] "
+            f"Utilisation de [cyan]{resolved_out_dir}[/cyan]"
+        )
+
+    setup_logging(resolved_out_dir)
 
     from sptdl.pipeline import run_pipeline
 
@@ -448,7 +457,7 @@ def run(
         csv_path=csv,
         profile_name=profile or "open_format",
         style_prompt=style_prompt,
-        out_dir=out_dir,
+        out_dir=resolved_out_dir,
         ai_provider=ai_provider,
         no_ai=no_ai,
         concurrency=concurrency,

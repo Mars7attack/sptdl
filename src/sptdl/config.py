@@ -9,6 +9,10 @@ from pathlib import Path
 
 import tomli_w
 
+import logging
+
+log = logging.getLogger(__name__)
+
 _RUNTIME_CONFIG_PATH: Path | None = None
 
 
@@ -108,6 +112,73 @@ def _config_to_dict(config: SptdlConfig) -> dict:
     }
 
 
+def _load_dotenv() -> None:
+    """Load .env file from ~/.config/sptdl/.env if it exists."""
+    dotenv_path = Path.home() / ".config" / "sptdl" / ".env"
+    if not dotenv_path.is_file():
+        return
+    with open(dotenv_path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            key = key.strip()
+            value = value.strip().strip("\"'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+
+
+def save_api_key_to_dotenv(provider: str, api_key: str) -> Path:
+    """Save an API key to ~/.config/sptdl/.env for persistence."""
+    env_var_map = {
+        "claude": "SPTDL_ANTHROPIC_API_KEY",
+        "openai": "SPTDL_OPENAI_API_KEY",
+        "gemini": "SPTDL_GEMINI_API_KEY",
+    }
+    env_var = env_var_map.get(provider)
+    if not env_var:
+        raise ValueError(f"Provider inconnu: {provider}")
+
+    dotenv_path = Path.home() / ".config" / "sptdl" / ".env"
+    dotenv_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Read existing lines, update if key exists
+    lines: list[str] = []
+    found = False
+    if dotenv_path.is_file():
+        with open(dotenv_path, encoding="utf-8") as f:
+            for line in f:
+                if line.strip().startswith(env_var + "="):
+                    lines.append(f"{env_var}={api_key}\n")
+                    found = True
+                else:
+                    lines.append(line)
+    if not found:
+        lines.append(f"{env_var}={api_key}\n")
+
+    with open(dotenv_path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+
+    # Also set in current process
+    os.environ[env_var] = api_key
+    return dotenv_path
+
+
+def get_api_key_for_provider(provider: str, config: SptdlConfig | None = None) -> str:
+    """Return the API key for a provider, checking config + env."""
+    if config is None:
+        config = load_config()
+    key_map = {
+        "claude": config.ai.anthropic_api_key,
+        "openai": config.ai.openai_api_key,
+        "gemini": config.ai.gemini_api_key,
+    }
+    return key_map.get(provider, "")
+
+
 def _apply_env_overrides(config: SptdlConfig) -> None:
     """Apply environment variable overrides to config in-place."""
     for env_var, (section, key) in _ENV_OVERRIDES.items():
@@ -118,12 +189,39 @@ def _apply_env_overrides(config: SptdlConfig) -> None:
         current = getattr(section_obj, key)
         # Convert to the correct type
         if isinstance(current, int):
-            value = int(value)
+            try:
+                parsed = int(value)
+            except ValueError:
+                log.warning(
+                    "Invalid integer for %s=%r; keeping default %r",
+                    env_var,
+                    value,
+                    current,
+                )
+                continue
+            if key == "concurrency" and parsed < 1:
+                log.warning(
+                    "Invalid non-positive concurrency for %s=%r; keeping default %r",
+                    env_var,
+                    value,
+                    current,
+                )
+                continue
+            if key == "max_retries" and parsed < 0:
+                log.warning(
+                    "Invalid negative retry count for %s=%r; keeping default %r",
+                    env_var,
+                    value,
+                    current,
+                )
+                continue
+            value = parsed
         setattr(section_obj, key, value)
 
 
 def load_config(path: Path | None = None) -> SptdlConfig:
-    """Load config from TOML file, applying env var overrides."""
+    """Load config from TOML file, applying .env and env var overrides."""
+    _load_dotenv()
     config_path = get_effective_config_path(path)
     config = SptdlConfig()
 

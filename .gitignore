@@ -2,3 +2,11 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 output/
+downloads/
+.sptdl_state.json
+.DS_Store
+.vscode/
+*.swp
+*.swo
+.env
+.env.*

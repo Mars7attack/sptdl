@@ -107,3 +107,35 @@ def test_now_playing_max_visible():
     for i in range(10):
         np.add_entry(f"Track {i}", "ok")
     assert len(np.entries) == 3
+
+
+# ── AiPanel ──────────────────────────────────────────────
+
+from sptdl.tui.widgets.ai_panel import AiPanel
+
+
+def test_ai_panel_instantiates():
+    panel = AiPanel()
+    assert panel is not None
+
+
+def test_ai_panel_defaults_disabled():
+    panel = AiPanel()
+    assert panel.ai_enabled is False
+
+
+def test_ai_panel_default_provider():
+    panel = AiPanel()
+    assert panel.selected_provider == "gemini"
+
+
+def test_ai_panel_toggle_enabled():
+    panel = AiPanel()
+    panel.ai_enabled = True
+    assert panel.ai_enabled is True
+
+
+def test_ai_panel_provider_selection():
+    panel = AiPanel()
+    panel.selected_provider = "claude"
+    assert panel.selected_provider == "claude"

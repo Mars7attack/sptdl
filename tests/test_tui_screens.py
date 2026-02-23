@@ -20,6 +20,19 @@ def test_pipeline_config_dataclass():
     assert config.profile_name == "warmup"
 
 
+def test_pipeline_config_ai_defaults():
+    config = PipelineConfig(
+        source_type="url",
+        source_value="https://open.spotify.com/playlist/test",
+        profile_name="warmup",
+        style_prompt="",
+    )
+    assert config.no_ai is True
+    assert config.ai_provider == ""
+    assert config.ai_api_key == ""
+    assert config.save_api_key is False
+
+
 def test_dashboard_screen_instantiates():
     screen = DashboardScreen()
     assert screen is not None

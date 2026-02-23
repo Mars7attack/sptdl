@@ -1,15 +1,21 @@
 """Concurrent audio downloader using yt-dlp.
 
-Downloads tracks found via YouTube Music search, with retry logic
-and exponential backoff. Designed for the spt-dl DJ CLI tool.
+Downloads tracks found via strict YouTube Music song search, with retry
+logic and exponential backoff.
 """
 
 from __future__ import annotations
 
+import json
+import re
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from difflib import SequenceMatcher
 from pathlib import Path
+from typing import Any
+import unicodedata
+from urllib.parse import quote_plus
 
 from rich.console import Console
 
@@ -24,6 +30,7 @@ log = logging.getLogger(__name__)
 # yt-dlp base flags matching the original download.py behaviour
 _YDL_BASE_FLAGS: list[str] = [
     "--extract-audio",
+    "--audio-format", "m4a",
     "--audio-quality", "0",
     "--no-playlist",
     "--embed-metadata",
@@ -31,22 +38,258 @@ _YDL_BASE_FLAGS: list[str] = [
     "--convert-thumbnails", "jpg",
 ]
 
+_YTMUSIC_SEARCH_BASE = "https://music.youtube.com/search?q="
+_YTMUSIC_SEARCH_FRAGMENT = "#songs"
+_YTMUSIC_WATCH_BASE = "https://music.youtube.com/watch?v="
+_YTMUSIC_SEARCH_MAX_RESULTS = 5
+_YTMUSIC_DOWNLOAD_TOP_K = 3
+_YTMUSIC_MATCH_THRESHOLD = 0.58
+_TOPIC_BONUS = 0.04
+_ARTIST_MISMATCH_PENALTY = 0.20
+_NOISE_TERMS = ("live", "clip", "lyrics", "karaoke", "cover")
+_AUDIO_EXTENSIONS = ("opus", "m4a", "mp3", "ogg", "wav", "flac", "webm")
+_TARGET_AUDIO_EXTENSION = "m4a"
+
+_Candidate = dict[str, Any]
+
+
+def _sanitize_error_text(raw_error: str, max_len: int = 300) -> str:
+    """Reduce and redact subprocess stderr before writing to logs/state."""
+    # Keep first non-empty line to avoid dumping verbose yt-dlp internals.
+    lines = [line.strip() for line in raw_error.splitlines() if line.strip()]
+    summary = lines[0] if lines else raw_error.strip()
+
+    # Strip full URLs and common auth/signature query values.
+    summary = re.sub(r"https?://\S+", "<url-redacted>", summary)
+    summary = re.sub(
+        r"(?i)(token|sig|signature|expires|x-amz-[a-z0-9-]+)=([^&\s]+)",
+        r"\1=<redacted>",
+        summary,
+    )
+    return summary[:max_len] if summary else "yt-dlp command failed"
+
+
+def _build_ytmusic_search_url(query: str) -> str:
+    """Build a YouTube Music songs-search URL for *query*."""
+    return f"{_YTMUSIC_SEARCH_BASE}{quote_plus(query)}{_YTMUSIC_SEARCH_FRAGMENT}"
+
+
+def _build_ytmusic_watch_url(video_id: str) -> str:
+    """Build a YouTube Music watch URL from a resolved video ID."""
+    return f"{_YTMUSIC_WATCH_BASE}{video_id}"
+
 
 def _build_search_queries(track: TrackRecord) -> list[str]:
-    """Return search queries in priority order.
+    """Return prioritized YouTube Music search URLs for a track."""
+    title = track.title.strip()
+    artists = [a.strip() for a in track.artists if a.strip()]
+    primary_artist = artists[0] if artists else ""
+    all_artists = " ".join(artists).strip()
 
-    Strategy:
-      1. Full query  -- ``ytmsearch1:{title} {artist}``
-      2. Title-only  -- ``ytmsearch1:{title}``  (fallback when the
-         combined query returns a bad match or errors out)
-    """
-    artist_str = " ".join(track.artists)
-    queries = [f"ytmsearch1:{track.title} {artist_str}"]
-    if artist_str:
-        # Only add the title-only fallback when there *is* an artist
-        # string to drop -- otherwise the two queries are identical.
-        queries.append(f"ytmsearch1:{track.title}")
-    return queries
+    raw_queries: list[str] = []
+    if track.isrc:
+        raw_queries.append(f"{track.isrc} {title} {primary_artist}".strip())
+    raw_queries.append(f"{title} {all_artists}".strip())
+    raw_queries.append(f"{title} {primary_artist}".strip())
+    raw_queries.append(title)
+
+    deduped: list[str] = []
+    seen: set[str] = set()
+    for query in raw_queries:
+        if query and query not in seen:
+            deduped.append(query)
+            seen.add(query)
+
+    return [_build_ytmusic_search_url(query) for query in deduped]
+
+
+def _coerce_duration(raw: Any) -> int | None:
+    """Best-effort coercion to positive integer seconds."""
+    try:
+        if raw is None:
+            return None
+        value = int(raw)
+    except (TypeError, ValueError):
+        return None
+    return value if value > 0 else None
+
+
+def _parse_ytmusic_payload(raw_stdout: str, cmd: list[str]) -> dict[str, Any]:
+    """Parse yt-dlp --dump-single-json stdout into a dict."""
+    text = raw_stdout.strip()
+    if not text:
+        raise subprocess.CalledProcessError(
+            returncode=1,
+            cmd=cmd,
+            stderr="yt-dlp returned empty YouTube Music search payload",
+        )
+
+    candidates = [text]
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) > 1:
+        candidates = list(reversed(lines))
+
+    for item in candidates:
+        try:
+            parsed = json.loads(item)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+
+    raise subprocess.CalledProcessError(
+        returncode=1,
+        cmd=cmd,
+        stderr="yt-dlp returned invalid YouTube Music JSON payload",
+    )
+
+
+def _extract_candidates(payload: dict[str, Any]) -> list[_Candidate]:
+    """Extract normalized candidate entries from yt-dlp search payload."""
+    entries: list[Any]
+    raw_entries = payload.get("entries")
+    if isinstance(raw_entries, list):
+        entries = raw_entries
+    else:
+        entries = [payload]
+
+    candidates: list[_Candidate] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        video_id = str(entry.get("id") or "").strip()
+        title = str(entry.get("title") or "").strip()
+        if not video_id or not title:
+            continue
+        candidates.append(
+            {
+                "id": video_id,
+                "title": title,
+                "uploader": str(entry.get("uploader") or "").strip(),
+                "channel": str(entry.get("channel") or "").strip(),
+                "duration": _coerce_duration(entry.get("duration")),
+            }
+        )
+        if len(candidates) >= _YTMUSIC_SEARCH_MAX_RESULTS:
+            break
+    return candidates
+
+
+def _resolve_ytmusic_candidates(search_url: str) -> list[_Candidate]:
+    """Resolve top YouTube Music song candidates for *search_url*."""
+    search_cmd: list[str] = [
+        "yt-dlp",
+        "--skip-download",
+        "--dump-single-json",
+        "--playlist-items", f"1:{_YTMUSIC_SEARCH_MAX_RESULTS}",
+        search_url,
+    ]
+    proc = subprocess.run(search_cmd, check=True, capture_output=True, text=True)
+    if proc.stderr:
+        for line in proc.stderr.splitlines():
+            if line.strip():
+                log.debug("yt-dlp search stderr: %s", line.strip())
+    payload = _parse_ytmusic_payload(proc.stdout, search_cmd)
+    return _extract_candidates(payload)
+
+
+def _normalize_text(text: str) -> str:
+    """Normalize text for fuzzy matching."""
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    text = text.lower().replace("&", " ")
+    text = re.sub(r"[^\w\s]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _artist_match_score(track: TrackRecord, normalized_blob: str) -> float:
+    """Return artist confidence score in [0, 1]."""
+    artists = [_normalize_text(a) for a in track.artists if _normalize_text(a)]
+    if not artists:
+        return 0.0
+    primary = artists[0]
+    if primary and primary in normalized_blob:
+        return 1.0
+    for artist in artists[1:]:
+        if artist and artist in normalized_blob:
+            return 0.75
+    return 0.0
+
+
+def _duration_score(track: TrackRecord, candidate_duration: int | None) -> float:
+    """Return duration score in [0, 1] based on Spotify-vs-candidate delta."""
+    if track.duration_ms <= 0 or candidate_duration is None:
+        return 0.5
+    expected = track.duration_ms / 1000
+    delta = abs(expected - candidate_duration)
+    return max(0.0, 1.0 - (delta / 60.0))
+
+
+def _score_candidate_components(track: TrackRecord, candidate: _Candidate) -> dict[str, float]:
+    """Compute weighted scoring components for a YouTube Music candidate."""
+    normalized_track_title = _normalize_text(track.title)
+    normalized_candidate_title = _normalize_text(str(candidate.get("title", "")))
+    candidate_blob = _normalize_text(
+        " ".join(
+            [
+                str(candidate.get("title", "")),
+                str(candidate.get("uploader", "")),
+                str(candidate.get("channel", "")),
+            ]
+        )
+    )
+
+    title_similarity = SequenceMatcher(
+        None,
+        normalized_track_title,
+        normalized_candidate_title,
+    ).ratio()
+    artist_match = _artist_match_score(track, candidate_blob)
+    duration_value = _duration_score(track, _coerce_duration(candidate.get("duration")))
+
+    noise_penalty = 0.0
+    for term in _NOISE_TERMS:
+        if term in candidate_blob and term not in normalized_track_title:
+            noise_penalty += 0.08
+    noise_penalty = min(noise_penalty, 0.24)
+
+    uploader_blob = (
+        f"{candidate.get('uploader', '')} {candidate.get('channel', '')}"
+    ).lower()
+    topic_bonus = _TOPIC_BONUS if "- topic" in uploader_blob else 0.0
+
+    artist_mismatch_penalty = 0.0
+    if track.artists and artist_match == 0.0:
+        artist_mismatch_penalty = _ARTIST_MISMATCH_PENALTY
+
+    weighted = (0.60 * title_similarity) + (0.25 * artist_match) + (0.15 * duration_value)
+    score = max(
+        0.0,
+        min(1.0, weighted + topic_bonus - noise_penalty - artist_mismatch_penalty),
+    )
+
+    return {
+        "title_similarity": title_similarity,
+        "artist_match": artist_match,
+        "duration_score": duration_value,
+        "noise_penalty": noise_penalty,
+        "topic_bonus": topic_bonus,
+        "artist_mismatch_penalty": artist_mismatch_penalty,
+        "score": score,
+    }
+
+
+def _score_candidate(track: TrackRecord, candidate: _Candidate) -> float:
+    """Return the final weighted score for a YouTube Music candidate."""
+    return _score_candidate_components(track, candidate)["score"]
+
+
+def _rank_candidates(track: TrackRecord, candidates: list[_Candidate]) -> list[tuple[_Candidate, float]]:
+    """Rank candidates by descending score."""
+    ranked = [(candidate, _score_candidate(track, candidate)) for candidate in candidates]
+    ranked.sort(key=lambda item: item[1], reverse=True)
+    return ranked
 
 
 def _run_ytdlp(query: str, audio_dir: Path) -> Path:
@@ -63,7 +306,11 @@ def _run_ytdlp(query: str, audio_dir: Path) -> Path:
         "-o", output_template,
         query,
     ]
-    subprocess.run(dl_cmd, check=True, capture_output=True, text=True)
+    proc = subprocess.run(dl_cmd, check=True, capture_output=True, text=True)
+    if proc.stderr:
+        for line in proc.stderr.splitlines():
+            if line.strip():
+                log.debug("yt-dlp stderr: %s", line.strip())
 
     # Resolve the actual filename yt-dlp wrote (extension may differ
     # from the search result because of --extract-audio conversion).
@@ -71,6 +318,7 @@ def _run_ytdlp(query: str, audio_dir: Path) -> Path:
         "yt-dlp",
         "--print", "filename",
         "--extract-audio",
+        "--audio-format", "m4a",
         "-o", output_template,
         "--no-download",
         query,
@@ -84,7 +332,7 @@ def _run_ytdlp(query: str, audio_dir: Path) -> Path:
     if printed_path.exists():
         return printed_path
 
-    for ext in ("opus", "m4a", "mp3", "ogg", "wav", "flac", "webm"):
+    for ext in _AUDIO_EXTENSIONS:
         candidate = printed_path.with_suffix(f".{ext}")
         if candidate.exists():
             return candidate
@@ -103,11 +351,10 @@ def _find_existing_file(track: TrackRecord, audio_dir: Path) -> Path | None:
     """
     if not audio_dir.exists():
         return None
-    # Quick exact-stem check across common extensions
-    for ext in ("opus", "m4a", "mp3", "ogg", "wav", "flac", "webm"):
-        candidate = audio_dir / f"{track.title}.{ext}"
-        if candidate.exists():
-            return candidate
+    # m4a is the mandatory target format for downstream DJ software.
+    candidate = audio_dir / f"{track.title}.{_TARGET_AUDIO_EXTENSION}"
+    if candidate.exists():
+        return candidate
     return None
 
 
@@ -136,45 +383,138 @@ def _download_single(
             attempts=0,
         )
 
-    queries = _build_search_queries(track)
+    query_urls = _build_search_queries(track)
     last_error = ""
     total_attempts = 0
+    resolved_any_candidate = False
     log.info("Downloading: %s - %s", track.title, " ".join(track.artists))
 
-    for query in queries:
-        for attempt in range(1, max_retries + 1):
-            total_attempts += 1
-            log.debug("yt-dlp query: %s", query)
+    for query_url in query_urls:
+        log.debug("yt-music search query: %s", query_url)
+        candidates: list[_Candidate] | None = None
+        for search_attempt in range(1, max_retries + 1):
             try:
-                path = _run_ytdlp(query, audio_dir)
-                log.debug("yt-dlp succeeded: %s -> %s", track.title, path)
-                console.print(
-                    f"  [green]OK[/green] {track.title} "
-                    f"[dim](attempt {total_attempts})[/dim]"
-                )
-                return DownloadResult(
-                    track=track,
-                    local_path=path,
-                    matched_title=path.stem,
-                    provider="ytmusic",
-                    attempts=total_attempts,
-                    status="completed",
-                    file_format=path.suffix.lstrip("."),
-                )
+                candidates = _resolve_ytmusic_candidates(query_url)
+                break
             except subprocess.CalledProcessError as exc:
-                last_error = (exc.stderr or str(exc))[:300]
-                log.warning("yt-dlp attempt %d failed for %s: %s", total_attempts, track.title, exc.stderr or str(exc))
-                if attempt < max_retries:
-                    backoff = 2 ** (attempt - 1)  # 1s, 2s, 4s ...
+                last_error = _sanitize_error_text(exc.stderr or str(exc))
+                log.warning(
+                    "yt-dlp search attempt %d failed for %s: %s",
+                    search_attempt,
+                    track.title,
+                    last_error,
+                )
+                if search_attempt < max_retries:
+                    backoff = 2 ** (search_attempt - 1)
                     console.print(
                         f"  [yellow]RETRY[/yellow] {track.title} "
-                        f"[dim](attempt {total_attempts}, "
-                        f"backoff {backoff}s)[/dim]"
+                        f"[dim](search backoff {backoff}s)[/dim]"
                     )
                     time.sleep(backoff)
 
+        if candidates is None:
+            continue
+
+        ranked = _rank_candidates(track, candidates)
+        if ranked:
+            for candidate, score in ranked:
+                components = _score_candidate_components(track, candidate)
+                log.debug(
+                    "yt-music candidate: id=%s score=%.3f title=%.3f artist=%.3f "
+                    "duration=%.3f noise=%.3f mismatch=%.3f topic=%.3f title_text=%r",
+                    candidate.get("id"),
+                    score,
+                    components["title_similarity"],
+                    components["artist_match"],
+                    components["duration_score"],
+                    components["noise_penalty"],
+                    components["artist_mismatch_penalty"],
+                    components["topic_bonus"],
+                    candidate.get("title", ""),
+                )
+
+        eligible = [
+            (candidate, score)
+            for candidate, score in ranked
+            if score >= _YTMUSIC_MATCH_THRESHOLD
+        ]
+        if not eligible:
+            log.debug(
+                "No YouTube Music candidates above threshold %.2f for %s (query=%s)",
+                _YTMUSIC_MATCH_THRESHOLD,
+                track.title,
+                query_url,
+            )
+            continue
+
+        resolved_any_candidate = True
+        for candidate, score in eligible[:_YTMUSIC_DOWNLOAD_TOP_K]:
+            video_id = str(candidate.get("id") or "").strip()
+            if not video_id:
+                continue
+            watch_url = _build_ytmusic_watch_url(video_id)
+            for attempt in range(1, max_retries + 1):
+                total_attempts += 1
+                log.debug(
+                    "yt-dlp candidate attempt: track=%s id=%s score=%.3f url=%s",
+                    track.title,
+                    video_id,
+                    score,
+                    watch_url,
+                )
+                try:
+                    path = _run_ytdlp(watch_url, audio_dir)
+                    log.debug(
+                        "yt-dlp succeeded: %s -> %s (id=%s, score=%.3f)",
+                        track.title,
+                        path,
+                        video_id,
+                        score,
+                    )
+                    console.print(
+                        f"  [green]OK[/green] {track.title} "
+                        f"[dim](attempt {total_attempts})[/dim]"
+                    )
+                    return DownloadResult(
+                        track=track,
+                        local_path=path,
+                        matched_title=path.stem,
+                        provider="ytmusic",
+                        attempts=total_attempts,
+                        status="completed",
+                        file_format=path.suffix.lstrip("."),
+                    )
+                except subprocess.CalledProcessError as exc:
+                    last_error = _sanitize_error_text(exc.stderr or str(exc))
+                    log.warning(
+                        "yt-dlp attempt %d failed for %s (id=%s): %s",
+                        total_attempts,
+                        track.title,
+                        video_id,
+                        last_error,
+                    )
+                    if attempt < max_retries:
+                        backoff = 2 ** (attempt - 1)
+                        console.print(
+                            f"  [yellow]RETRY[/yellow] {track.title} "
+                            f"[dim](attempt {total_attempts}, "
+                            f"backoff {backoff}s)[/dim]"
+                        )
+                        time.sleep(backoff)
+
+    if not last_error and not resolved_any_candidate:
+        last_error = "No suitable YouTube Music song match"
+    elif not last_error:
+        last_error = "yt-dlp command failed"
+
     # All queries and retries exhausted
-    log.error("Download failed after %d attempts: %s - %s. Last error: %s", total_attempts, track.title, " ".join(track.artists), last_error)
+    log.error(
+        "Download failed after %d attempts: %s - %s. Last error: %s",
+        total_attempts,
+        track.title,
+        " ".join(track.artists),
+        last_error,
+    )
     console.print(f"  [red]FAIL[/red] {track.title} -- {last_error[:80]}")
     return DownloadResult(
         track=track,

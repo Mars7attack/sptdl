@@ -210,23 +210,72 @@ def _fetch_playlist_tracks(sp: "spotipy.Spotify", playlist_id: str) -> list[Trac
     tracks: list[TrackRecord] = []
     results = _playlist_items_request(sp, playlist_id)
     rank = 0
+    rows_seen = 0
+    rows_parsed = 0
+    skipped_missing_payload = 0
+    skipped_local = 0
+    skipped_non_track = 0
 
     while results:
         for row in results.get("items", []):
-            item_data = row.get("item")
-            if not item_data:
+            rows_seen += 1
+            track_data = row.get("track") or row.get("item")
+            if not isinstance(track_data, dict):
+                skipped_missing_payload += 1
                 continue
-            if row.get("is_local"):
+            if row.get("is_local") or track_data.get("is_local"):
+                skipped_local += 1
                 continue
-            if item_data.get("type") != "track":
+            track_type = track_data.get("type")
+            uri = track_data.get("uri", "")
+            is_music_track = track_type == "track" or (
+                not track_type and isinstance(uri, str) and uri.startswith("spotify:track:")
+            )
+            if not is_music_track:
+                skipped_non_track += 1
                 continue
             rank += 1
-            tracks.append(_spotify_track_to_record(item_data, row, rank))
+            rows_parsed += 1
+            record = _spotify_track_to_record(track_data, row, rank)
+            if record is None:
+                continue
+            tracks.append(record)
 
         if results.get("next"):
             results = sp.next(results)
         else:
             break
+
+    log.info(
+        (
+            "Playlist items parsed: seen=%d parsed=%d "
+            "(missing_payload=%d, local=%d, non_track=%d)"
+        ),
+        rows_seen,
+        rows_parsed,
+        skipped_missing_payload,
+        skipped_local,
+        skipped_non_track,
+    )
+
+    if rows_seen > 0 and rows_parsed == 0:
+        message = (
+            "Aucune piste Spotify exploitable trouvee dans cette playlist. "
+            "Le payload peut etre inattendu (track/item absent) ou la playlist "
+            "ne contient que des episodes/local files."
+        )
+        log.error(
+            (
+                "Playlist parse failure: rows_seen=%d parsed=%d "
+                "(missing_payload=%d, local=%d, non_track=%d)"
+            ),
+            rows_seen,
+            rows_parsed,
+            skipped_missing_payload,
+            skipped_local,
+            skipped_non_track,
+        )
+        raise RuntimeError(message)
 
     return tracks
 
@@ -257,13 +306,18 @@ def _fetch_album_tracks(sp: "spotipy.Spotify", album_id: str) -> list[TrackRecor
 
     while results:
         for track_data in results.get("items", []):
+            name = track_data.get("name", "").strip()
+            track_artists = [a["name"] for a in track_data.get("artists", []) if a.get("name", "").strip()]
+            if not name or not track_artists:
+                log.warning("Skipping album track: uri=%s", track_data.get("uri"))
+                continue
             rank += 1
             tracks.append(
                 TrackRecord(
                     track_uri=track_data.get("uri", ""),
                     isrc=None,
-                    title=track_data.get("name", ""),
-                    artists=[a["name"] for a in track_data.get("artists", [])],
+                    title=name,
+                    artists=track_artists,
                     album=album_name,
                     duration_ms=track_data.get("duration_ms", 0),
                     source_rank=rank,
@@ -282,8 +336,21 @@ def _fetch_album_tracks(sp: "spotipy.Spotify", album_id: str) -> list[TrackRecor
 
 def _spotify_track_to_record(
     track: dict, item: dict, rank: int
-) -> TrackRecord:
-    """Convert a Spotify API track object to a TrackRecord."""
+) -> TrackRecord | None:
+    """Convert a Spotify API track object to a TrackRecord.
+
+    Returns ``None`` when the track has an empty title or no valid artists,
+    which can happen with unavailable / region-locked catalogue entries.
+    """
+    title = (track.get("name") or "").strip()
+    if not title:
+        log.warning("Skipping track with empty name: uri=%s", track.get("uri"))
+        return None
+    artists = [a["name"] for a in track.get("artists", []) if a.get("name", "").strip()]
+    if not artists:
+        log.warning("Skipping track with no artists: uri=%s title=%s", track.get("uri"), title)
+        return None
+
     album = track.get("album", {})
     album_art = ""
     if album.get("images"):
@@ -297,8 +364,8 @@ def _spotify_track_to_record(
     return TrackRecord(
         track_uri=track.get("uri", ""),
         isrc=isrc,
-        title=track.get("name", ""),
-        artists=[a["name"] for a in track.get("artists", [])],
+        title=title,
+        artists=artists,
         album=album.get("name", ""),
         duration_ms=track.get("duration_ms", 0),
         source_rank=rank,
