@@ -30,6 +30,7 @@ log = logging.getLogger(__name__)
 
 # yt-dlp base flags matching the original download.py behaviour
 _YDL_BASE_FLAGS: list[str] = [
+    "-f", "bestaudio[ext=m4a]/bestaudio",
     "--extract-audio",
     "--audio-format", "m4a",
     "--audio-quality", "0",
@@ -44,7 +45,7 @@ _YTMUSIC_SEARCH_FRAGMENT = "#songs"
 _YTMUSIC_WATCH_BASE = "https://music.youtube.com/watch?v="
 _YTMUSIC_SEARCH_MAX_RESULTS = 5
 _YTMUSIC_DOWNLOAD_TOP_K = 3
-_YTMUSIC_MATCH_THRESHOLD = 0.58
+_YTMUSIC_MATCH_THRESHOLD = 0.55
 _TOPIC_BONUS = 0.04
 _ARTIST_MISMATCH_PENALTY = 0.20
 _NOISE_TERMS = ("live", "clip", "lyrics", "karaoke", "cover")
@@ -375,6 +376,7 @@ def _run_ytdlp(query: str, audio_dir: Path) -> Path:
     print_cmd: list[str] = [
         "yt-dlp",
         "--print", "filename",
+        "-f", "bestaudio[ext=m4a]/bestaudio",
         "--extract-audio",
         "--audio-format", "m4a",
         "-o", output_template,
