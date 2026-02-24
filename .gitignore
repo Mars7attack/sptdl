@@ -10,3 +10,7 @@ downloads/
 *.swo
 .env
 .env.*
+*.egg-info/
+build/
+dist/
+*.log

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -49,8 +50,19 @@ _ARTIST_MISMATCH_PENALTY = 0.20
 _NOISE_TERMS = ("live", "clip", "lyrics", "karaoke", "cover")
 _AUDIO_EXTENSIONS = ("opus", "m4a", "mp3", "ogg", "wav", "flac", "webm")
 _TARGET_AUDIO_EXTENSION = "m4a"
+_YTDLP_JS_ERROR_TOKEN = "no supported javascript runtime could be found"
+_YTDLP_JS_RUNTIME_NAMES = ("node", "nodejs", "deno", "bun", "qjs", "quickjs")
+_YTDLP_JS_RUNTIME_HINT = (
+    "yt-dlp JavaScript runtime introuvable (node/deno/bun). "
+    "Certaines recherches YouTube Music peuvent echouer."
+)
 
 _Candidate = dict[str, Any]
+
+
+def _is_js_runtime_error(raw_error: str) -> bool:
+    """Return True when stderr indicates yt-dlp JS runtime is missing."""
+    return _YTDLP_JS_ERROR_TOKEN in raw_error.lower()
 
 
 def _sanitize_error_text(raw_error: str, max_len: int = 300) -> str:
@@ -66,6 +78,11 @@ def _sanitize_error_text(raw_error: str, max_len: int = 300) -> str:
         r"\1=<redacted>",
         summary,
     )
+    if _is_js_runtime_error(summary):
+        return (
+            "yt-dlp JavaScript runtime manquant. Installez node/deno/bun "
+            "ou configurez --js-runtimes."
+        )
     return summary[:max_len] if summary else "yt-dlp command failed"
 
 
@@ -82,6 +99,7 @@ def _build_ytmusic_watch_url(video_id: str) -> str:
 def _build_search_queries(track: TrackRecord) -> list[str]:
     """Return prioritized YouTube Music search URLs for a track."""
     title = track.title.strip()
+    stripped_title = _strip_featured_suffix(title)
     artists = [a.strip() for a in track.artists if a.strip()]
     primary_artist = artists[0] if artists else ""
     all_artists = " ".join(artists).strip()
@@ -92,6 +110,10 @@ def _build_search_queries(track: TrackRecord) -> list[str]:
     raw_queries.append(f"{title} {all_artists}".strip())
     raw_queries.append(f"{title} {primary_artist}".strip())
     raw_queries.append(title)
+    if stripped_title and stripped_title != title:
+        raw_queries.append(f"{stripped_title} {all_artists}".strip())
+        raw_queries.append(f"{stripped_title} {primary_artist}".strip())
+        raw_queries.append(stripped_title)
 
     deduped: list[str] = []
     seen: set[str] = set()
@@ -197,10 +219,27 @@ def _normalize_text(text: str) -> str:
     """Normalize text for fuzzy matching."""
     text = unicodedata.normalize("NFKD", text)
     text = "".join(c for c in text if not unicodedata.combining(c))
-    text = text.lower().replace("&", " ")
+    text = text.lower().replace("&", " ").replace("$", "s")
     text = re.sub(r"[^\w\s]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
+
+
+def _strip_featured_suffix(title: str) -> str:
+    """Drop trailing featured-artist clauses from a title for query fallback."""
+    cleaned = re.sub(
+        r"\s*[\(\[]\s*(feat\.?|featuring|ft\.?)\s+[^)\]]*[\)\]]",
+        "",
+        title,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"\s+(feat\.?|featuring|ft\.?)\s+.+$",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def _artist_match_score(track: TrackRecord, normalized_blob: str) -> float:
@@ -208,13 +247,32 @@ def _artist_match_score(track: TrackRecord, normalized_blob: str) -> float:
     artists = [_normalize_text(a) for a in track.artists if _normalize_text(a)]
     if not artists:
         return 0.0
+    compact_blob = normalized_blob.replace(" ", "")
+
+    def _artist_matches(artist_name: str) -> bool:
+        if not artist_name:
+            return False
+        if artist_name in normalized_blob:
+            return True
+        compact_artist = artist_name.replace(" ", "")
+        return bool(compact_artist and compact_artist in compact_blob)
+
     primary = artists[0]
-    if primary and primary in normalized_blob:
+    if _artist_matches(primary):
         return 1.0
     for artist in artists[1:]:
-        if artist and artist in normalized_blob:
+        if _artist_matches(artist):
             return 0.75
     return 0.0
+
+
+def _available_js_runtimes() -> list[str]:
+    """Return JS runtimes found on PATH that yt-dlp can use."""
+    available: list[str] = []
+    for runtime in _YTDLP_JS_RUNTIME_NAMES:
+        if shutil.which(runtime):
+            available.append(runtime)
+    return available
 
 
 def _duration_score(track: TrackRecord, candidate_duration: int | None) -> float:
@@ -386,13 +444,23 @@ def _download_single(
     query_urls = _build_search_queries(track)
     last_error = ""
     total_attempts = 0
+    search_attempts = 0
     resolved_any_candidate = False
+    query_diagnostics: list[dict[str, Any]] = []
     log.info("Downloading: %s - %s", track.title, " ".join(track.artists))
 
-    for query_url in query_urls:
-        log.debug("yt-music search query: %s", query_url)
+    query_count = len(query_urls)
+    for query_index, query_url in enumerate(query_urls, start=1):
+        log.debug(
+            "yt-music search query %d/%d for %s: %s",
+            query_index,
+            query_count,
+            track.title,
+            query_url,
+        )
         candidates: list[_Candidate] | None = None
         for search_attempt in range(1, max_retries + 1):
+            search_attempts += 1
             try:
                 candidates = _resolve_ytmusic_candidates(query_url)
                 break
@@ -420,8 +488,11 @@ def _download_single(
             for candidate, score in ranked:
                 components = _score_candidate_components(track, candidate)
                 log.debug(
-                    "yt-music candidate: id=%s score=%.3f title=%.3f artist=%.3f "
+                    "yt-music candidate: track=%s query=%d/%d id=%s score=%.3f title=%.3f artist=%.3f "
                     "duration=%.3f noise=%.3f mismatch=%.3f topic=%.3f title_text=%r",
+                    track.title,
+                    query_index,
+                    query_count,
                     candidate.get("id"),
                     score,
                     components["title_similarity"],
@@ -438,13 +509,48 @@ def _download_single(
             for candidate, score in ranked
             if score >= _YTMUSIC_MATCH_THRESHOLD
         ]
+        best_candidate = ranked[0][0] if ranked else None
+        best_score = ranked[0][1] if ranked else None
+        query_diagnostics.append(
+            {
+                "query_index": query_index,
+                "query_url": query_url,
+                "candidate_count": len(ranked),
+                "eligible_count": len(eligible),
+                "best_id": str(best_candidate.get("id") or "") if best_candidate else "",
+                "best_title": str(best_candidate.get("title") or "") if best_candidate else "",
+                "best_score": best_score,
+            }
+        )
         if not eligible:
-            log.debug(
-                "No YouTube Music candidates above threshold %.2f for %s (query=%s)",
-                _YTMUSIC_MATCH_THRESHOLD,
-                track.title,
-                query_url,
-            )
+            if best_candidate is not None and best_score is not None:
+                best_components = _score_candidate_components(track, best_candidate)
+                log.debug(
+                    "No candidates above threshold %.2f for track=%s query=%d/%d "
+                    "best_id=%s best_score=%.3f best_title=%r title=%.3f artist=%.3f "
+                    "duration=%.3f noise=%.3f mismatch=%.3f topic=%.3f",
+                    _YTMUSIC_MATCH_THRESHOLD,
+                    track.title,
+                    query_index,
+                    query_count,
+                    best_candidate.get("id"),
+                    best_score,
+                    best_candidate.get("title", ""),
+                    best_components["title_similarity"],
+                    best_components["artist_match"],
+                    best_components["duration_score"],
+                    best_components["noise_penalty"],
+                    best_components["artist_mismatch_penalty"],
+                    best_components["topic_bonus"],
+                )
+            else:
+                log.debug(
+                    "No candidates returned for track=%s query=%d/%d (%s)",
+                    track.title,
+                    query_index,
+                    query_count,
+                    query_url,
+                )
             continue
 
         resolved_any_candidate = True
@@ -507,10 +613,28 @@ def _download_single(
     elif not last_error:
         last_error = "yt-dlp command failed"
 
+    if query_diagnostics:
+        compact_summary: list[str] = []
+        for item in query_diagnostics:
+            best_score = item["best_score"]
+            if best_score is None:
+                compact_summary.append(f"q{item['query_index']}:no-candidates")
+            else:
+                compact_summary.append(
+                    f"q{item['query_index']}:best={best_score:.3f}"
+                )
+        log.debug(
+            "Failure diagnostics for %s: %s",
+            track.title,
+            "; ".join(compact_summary),
+        )
+
     # All queries and retries exhausted
     log.error(
-        "Download failed after %d attempts: %s - %s. Last error: %s",
+        "Download failed after %d download attempts and %d search attempts: %s - %s. "
+        "Last error: %s",
         total_attempts,
+        search_attempts,
         track.title,
         " ".join(track.artists),
         last_error,
@@ -569,6 +693,13 @@ def download_tracks(
     if not to_download:
         console.print("[bold green]All tracks already downloaded.[/bold green]")
         return results
+
+    detected_runtimes = _available_js_runtimes()
+    if detected_runtimes:
+        log.debug("Detected JS runtimes for yt-dlp: %s", ", ".join(detected_runtimes))
+    else:
+        log.warning(_YTDLP_JS_RUNTIME_HINT)
+        console.print(f"[yellow]{_YTDLP_JS_RUNTIME_HINT}[/yellow]")
 
     console.print(
         f"[bold]Downloading {len(to_download)} track(s) "

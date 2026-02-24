@@ -8,6 +8,7 @@ from urllib.parse import quote_plus
 from sptdl.downloader import (
     _YTMUSIC_MATCH_THRESHOLD,
     _YTMUSIC_SEARCH_BASE,
+    _available_js_runtimes,
     _build_ytmusic_search_url,
     _build_ytmusic_watch_url,
     _build_search_queries,
@@ -16,6 +17,7 @@ from sptdl.downloader import (
     _rank_candidates,
     _sanitize_error_text,
     _score_candidate,
+    _strip_featured_suffix,
 )
 from sptdl.models import TrackRecord
 
@@ -87,6 +89,20 @@ def test_queries_dedupe_when_single_artist():
     assert len(queries) == 2
 
 
+def test_queries_include_feature_stripped_title_variant():
+    track = _make_track(
+        title="WUSYANAME (feat. Youngboy Never Broke Again & Ty Dolla $ign)",
+        artists=["Tyler, The Creator", "YoungBoy Never Broke Again", "Ty Dolla $ign"],
+    )
+    queries = _build_search_queries(track)
+    assert any("WUSYANAME+Tyler%2C+The+Creator" in query for query in queries)
+
+
+def test_strip_featured_suffix_variants():
+    assert _strip_featured_suffix("Track (feat. Artist)") == "Track"
+    assert _strip_featured_suffix("Track ft. Artist") == "Track"
+
+
 # -- Scoring --------------------------------------------------------
 
 
@@ -138,6 +154,18 @@ def test_artist_mismatch_drops_below_threshold():
         "duration": 320,
     }
     assert _score_candidate(track, mismatch) < _YTMUSIC_MATCH_THRESHOLD
+
+
+def test_scoring_handles_dollar_sign_artist_normalization():
+    track = _make_track(title="Peso", artists=["A$AP Rocky"], duration_ms=172000)
+    candidate = {
+        "id": "peso1",
+        "title": "Peso",
+        "uploader": "ASAPRockyVEVO",
+        "channel": "ASAPRockyVEVO",
+        "duration": 172,
+    }
+    assert _score_candidate(track, candidate) >= _YTMUSIC_MATCH_THRESHOLD
 
 
 # -- Candidate ranking ---------------------------------------------
@@ -252,6 +280,26 @@ def test_sanitize_truncates():
 
 def test_sanitize_empty_returns_fallback():
     assert _sanitize_error_text("") == "yt-dlp command failed"
+
+
+def test_sanitize_js_runtime_error_is_actionable():
+    raw = (
+        "WARNING: [youtube] No supported JavaScript runtime could be found. "
+        "Only deno is enabled by default"
+    )
+    result = _sanitize_error_text(raw)
+    assert "JavaScript runtime manquant" in result
+
+
+# -- JS runtime detection ------------------------------------------
+
+
+def test_available_js_runtimes_detects_path(monkeypatch):
+    monkeypatch.setattr(
+        "sptdl.downloader.shutil.which",
+        lambda runtime: "/usr/bin/node" if runtime == "node" else None,
+    )
+    assert _available_js_runtimes() == ["node"]
 
 
 # -- _find_existing_file -------------------------------------------
